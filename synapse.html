@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050a14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NAYA Synapse">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data:; connect-src 'self' https://jmocdvnidiuqdxckddfr.supabase.co wss://generativelanguage.googleapis.com https://generativelanguage.googleapis.com; media-src blob:; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>NAYA SYNAPSE</title>
+<style>
+:root{--bg:#050a14;--bg2:#0a1424;--line:rgba(76,194,255,.16);--fg:#e6f3ff;--mute:#7f97b8;--acc:#4cc2ff;--acc2:#22e6d6;--bad:#ff7a8a;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 35%,#0b1a33 0%,var(--bg) 60%);color:var(--fg);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding-top:var(--safe-t)}
+canvas#core{position:absolute;inset:0;width:100%;height:100%;display:block}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.brand{font-weight:300;letter-spacing:.42em;font-size:15px;color:var(--fg)}.brand b{font-weight:700;color:var(--acc)}
+.syn{font-weight:300;letter-spacing:.32em;font-size:10px;color:var(--acc2);margin-left:8px;vertical-align:2px}
+.tag{font-size:10px;letter-spacing:.14em;color:var(--mute);border:1px solid var(--line);padding:2px 7px;border-radius:99px;margin-left:8px;text-transform:uppercase}
+.right{display:flex;gap:8px;align-items:center}
+.pc{width:8px;height:8px;border-radius:50%;background:#3a4a62;box-shadow:0 0 0 3px rgba(58,74,98,.25)}.pc.on{background:var(--acc2);box-shadow:0 0 10px var(--acc2)}
+.ic{background:none;border:1px solid var(--line);color:var(--mute);width:36px;height:36px;border-radius:50%;font-size:16px;display:grid;place-items:center;cursor:pointer}
+main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px;min-height:0}
+#state{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--acc);opacity:.9;margin-bottom:10px;transition:color .3s}
+#caption{min-height:66px;max-width:640px;width:100%;text-align:center;font-size:17px;line-height:1.45;color:var(--fg);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+#caption .u{color:var(--mute);font-size:14px;display:block;margin-bottom:4px}
+footer{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 20px calc(18px + var(--safe-b))}
+#go{width:76px;height:76px;border-radius:50%;border:1px solid rgba(76,194,255,.5);background:radial-gradient(circle at 50% 40%,rgba(76,194,255,.28),rgba(5,10,20,.85));color:var(--fg);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 28px rgba(76,194,255,.25);transition:transform .15s}
+#go:active{transform:scale(.95)}#go.on{border-color:rgba(255,122,138,.6);background:radial-gradient(circle at 50% 40%,rgba(255,122,138,.25),rgba(5,10,20,.85));box-shadow:0 0 28px rgba(255,122,138,.2)}
+#hint{font-size:12px;color:var(--mute);text-align:center}
+#err{color:var(--bad);font-size:13px;text-align:center;min-height:0}
+/* painel (configurações + detalhes) */
+#panel{position:fixed;z-index:5;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;background:rgba(8,16,30,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 18px calc(18px + var(--safe-b));transform:translateY(105%);transition:transform .28s ease}
+#panel.open{transform:none}
+#panel h3{margin:4px 0 10px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);font-weight:600}
+label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+select{width:100%;font:inherit;color:var(--fg);background:#0b1628;border:1px solid var(--line);border-radius:10px;padding:10px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+#met{font:12px/1.55 ui-monospace,SFMono-Regular,monospace;color:var(--mute);white-space:pre-wrap;margin-top:6px}
+#hist{font-size:14px;max-height:30vh;overflow:auto;margin-top:6px}#hist div{margin:4px 0}#hist .u{color:var(--mute)}#hist .t{color:var(--mute);font-size:12px}
+#log{font:11px/1.35 ui-monospace,monospace;color:#5d7393;white-space:pre-wrap;max-height:18vh;overflow:auto;margin-top:6px}
+.close{float:right}
+.warn{font-size:12px;color:#ffd58a;border:1px solid rgba(255,213,138,.3);border-radius:10px;padding:8px 10px;margin-top:10px}
+#nopair{position:relative;z-index:2;margin:20px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(8,16,30,.8);text-align:center}
+.hide{display:none!important}
+/* desktop: núcleo à esquerda, painel fixo à direita */
+@media (min-width:960px){
+  #app{grid-template-columns:1fr 380px;grid-template-rows:auto 1fr auto}
+  header{grid-column:1/3}
+  main,footer{grid-column:1}
+  canvas#core{right:380px;width:calc(100% - 380px)}
+  #panel{position:relative;grid-column:2;grid-row:2/4;transform:none;max-height:none;border-radius:0;border-top:0;border-left:1px solid var(--line);margin:0;background:rgba(8,16,30,.55)}
+  #panelBtn,.close{display:none}
+  #caption{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="core" aria-hidden="true"></canvas>
+  <header>
+    <div><span class="brand">N<b>A</b>YA</span><span class="syn">SYNAPSE</span><span class="tag" id="tag">Produção</span></div>
+    <div class="right"><span class="pc" id="pc" title="PC da JAM"></span><button class="ic" id="panelBtn" aria-label="Ajustes e detalhes">⋯</button></div>
+  </header>
+  <main>
+    <div id="nopair" class="hide">Este aparelho ainda não está pareado. Abra a <b>NAYA mini</b> neste mesmo navegador, pareie e volte aqui.</div>
+    <div id="state">Em repouso</div>
+    <div id="caption"></div>
+  </main>
+  <footer>
+    <button id="go" aria-label="Conversar">Falar</button>
+    <div id="err"></div>
+    <div id="hint">Toque para conversar · toque de novo para encerrar</div>
+  </footer>
+  <aside id="panel">
+    <button class="ic close" id="closeBtn" aria-label="Fechar">✕</button>
+    <h3>Ajustes</h3>
+    <div class="row">
+      <div><label>Voz</label><select id="voz"></select></div>
+      <div><label>Modelo</label><select id="mod"></select></div>
+    </div>
+    <label>Áudio</label>
+    <select id="modo"><option value="alto">Alto-falante (ela não se ouve)</option><option value="fone">Com fone (pode interromper falando)</option></select>
+    <div id="perfilBox"><label>Perfil</label><select id="perfil"><option value="real">Produção (Segundo Cérebro real e agenda)</option><option value="ficticio">Teste fictício (gratuito)</option></select></div>
+    <div class="warn" id="aviso">Perfil fictício: o plano gratuito do Google pode usar o áudio para melhorar produtos. Não fale nada real.</div>
+    <h3 style="margin-top:18px">Conversa</h3><div id="hist"></div>
+    <h3 style="margin-top:18px">Medidas</h3><div id="met">—</div>
+    <h3 style="margin-top:18px">Registro técnico</h3><div id="log"></div>
+  </aside>
+</div>
+<script>
+"use strict";
+const SB = "https://jmocdvnidiuqdxckddfr.supabase.co", API = SB + "/rest/v1/rpc/", KEY = "sb_publishable_qi57G0EJIF8hcEwhlsp9Sg_6rZgYKJg"; // chave PUBLICÁVEL; nenhuma chave do Google existe nesta página
+const LS = "jarvis.device.v1";
+const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const uuid = () => (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random();
+let token = null; try { token = localStorage.getItem(LS); } catch {}
+const ls = { g: (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } }, s: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const MODELS = ["gemini-4-live", "gemini-live-1", "gemini-3.1-flash-live-preview"];
+const VOICES = ["Zephyr", "Kore", "Aoede", "Leda", "Puck", "Charon", "Fenrir", "Orus"];
+const WS_URL = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=";
+const TZ = "America/Sao_Paulo";
+
+/* ================= contexto de data e hora ================= */
+function agora() {
+  const d = new Date();
+  const longo = d.toLocaleString("pt-BR", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  const iso = (x) => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(x).map((q) => [q.type, q.value])); return p.year + "-" + p.month + "-" + p.day + "T" + p.hour + ":" + p.minute; };
+  const dias = []; for (let i = 0; i < 10; i++) { const x = new Date(d.getTime() + i * 864e5); dias.push((i === 0 ? "hoje" : i === 1 ? "amanhã" : x.toLocaleDateString("pt-BR", { timeZone: TZ, weekday: "long" })) + " = " + iso(x).slice(0, 10)); }
+  return { longo, iso: iso(d), dias: dias.join("; ") };
+}
+
+/* ================= perfis: ferramentas e persona ================= */
+const S_ = (d) => ({ type: "STRING", description: d });
+const SC_TOOLS = [
+  { name: "consultar_segundo_cerebro", description: "Busca no Segundo Cérebro da JAM e devolve trechos com fonte. Passe a pergunta quase como foi dita, sem resumir: mantenha nomes, assunto e palavras de tempo como 'último', 'recente', 'guardei', 'hoje'. Para perguntas gerais ('o que você sabe', 'visão geral') passe 'visão geral'. Se não achar, tente UMA vez com sinônimos antes de dizer que não encontrou.", parameters: { type: "OBJECT", properties: { pergunta: S_("A pergunta como foi dita (ex.: 'o que guardei por último sobre a Orquídea') ou 'visão geral'") }, required: ["pergunta"] } },
+  { name: "registrar_no_segundo_cerebro", description: "Guarda uma informação no Segundo Cérebro (passa pelo Publicador Central). Use quando pedirem para anotar, guardar ou registrar.", parameters: { type: "OBJECT", properties: { texto: S_("O que guardar, fiel ao que foi dito, em frases claras"), cliente: S_("Nome do cliente, se foi dito") }, required: ["texto"] } },
+  { name: "hora_agora", description: "Data e hora atuais em São Paulo.", parameters: { type: "OBJECT", properties: {} } },
+];
+const DT = S_("Data e hora LOCAL de São Paulo no formato AAAA-MM-DDTHH:MM. Nunca texto como 'amanhã'.");
+const AGENDA_TOOLS = [
+  { name: "agenda_consultar", description: "Lista os compromissos REAIS da Google Agenda entre dois horários.", parameters: { type: "OBJECT", properties: { inicio: DT, fim: DT }, required: ["inicio", "fim"] } },
+  { name: "agenda_disponibilidade", description: "Horários LIVRES reais entre dois horários. 'à tarde' = 12:00–18:00.", parameters: { type: "OBJECT", properties: { inicio: DT, fim: DT, duracao_min: { type: "INTEGER", description: "Duração em minutos (padrão 30)" } }, required: ["inicio", "fim"] } },
+  { name: "agenda_criar", description: "Cria evento em DUAS FASES. Fase 1: confirmado=false devolve só a PRÉVIA, nada é gravado. Fase 2: só após o 'sim' do usuário, os MESMOS campos com confirmado=true. Sem convidados.", parameters: { type: "OBJECT", properties: { titulo: S_("Título curto"), inicio: DT, duracao_min: { type: "INTEGER", description: "Minutos (padrão 60)" }, agenda: S_("Nome falado da agenda, se dito"), local: S_("Local"), descricao: S_("Descrição"), confirmado: { type: "BOOLEAN", description: "true SOMENTE após o usuário confirmar a prévia" } }, required: ["titulo", "inicio"] } },
+  { name: "agenda_alterar", description: "ALTERA um compromisso existente em DUAS FASES. Fase 1 localiza e devolve PRÉVIA (ou opções). Fase 2: só após o 'sim', com evento_ref e as MESMAS mudanças e confirmado=true.", parameters: { type: "OBJECT", properties: { titulo_atual: S_("Palavras do título a achar"), dia: S_("AAAA-MM-DD, se souber"), hora: S_("HH:MM atual, para desempatar"), evento_ref: S_("Código devolvido pela prévia"), novo_titulo: S_("Novo título"), novo_inicio: DT, nova_duracao_min: { type: "INTEGER", description: "Nova duração" }, novo_local: S_("Novo local"), confirmado: { type: "BOOLEAN", description: "true SOMENTE após o 'sim' do usuário" } } } },
+];
+const PERFIS = {
+  ficticio: { tag: "Teste fictício", skills: { consultar_segundo_cerebro: "ficticio_consultar", registrar_no_segundo_cerebro: "ficticio_registrar" }, tools: SC_TOOLS, base: "Esta é uma versão de TESTE com base de conhecimento FICTÍCIA (clientes como a Orquídea Estúdio). Não fale de dados reais." },
+  real: { tag: "Produção", skills: { consultar_segundo_cerebro: "segundo_cerebro_consultar", registrar_no_segundo_cerebro: "segundo_cerebro_registrar", agenda_consultar: "agenda_consultar", agenda_disponibilidade: "agenda_disponibilidade", agenda_criar: "agenda_criar", agenda_alterar: "agenda_alterar" }, tools: SC_TOOLS.concat(AGENDA_TOOLS),
+    base: "Agenda: use SEMPRE as ferramentas agenda_* (dados reais). Converta 'amanhã', 'sexta', 'às 15' em AAAA-MM-DDTHH:MM com a tabela de dias. Para CRIAR ou ALTERAR: chame primeiro com confirmado=false, leia a prévia em voz alta e peça confirmação; SÓ depois de um 'sim' nesta conversa chame de novo com confirmado=true e os mesmos campos. Só diga que criou ou alterou se o resultado trouxer criado=true ou alterado=true. Não convide pessoas." },
+};
+function persona(p) {
+  const a = agora();
+  return "Você é a NAYA (NAYA Synapse), assistente de voz da JAM Produtora, falando com o JR, em português do Brasil. Fale como uma pessoa: natural, calorosa e direta, em frases curtas. Cumprimente UMA única vez no início, com poucas palavras. Depois disso não cumprimente, não se apresente de novo e não encerre com frases como 'posso ajudar em mais algo'. Responda só o que foi perguntado. Nunca fale códigos ou IDs (como NAYA-…, CLI-…, PROJ-…), caminhos ou ressalvas desnecessárias; se a fonte ajudar, diga só o tipo ('um registro de ontem', 'a ficha do cliente'). " +
+    "Agora: " + a.longo + " (" + a.iso + ", horário de São Paulo). Dias: " + a.dias + ". Para data e hora, use isso ou a ferramenta hora_agora. " +
+    "Segundo Cérebro: para perguntas sobre clientes, projetos, decisões, aprendizados, referências ou o que foi guardado, use consultar_segundo_cerebro e responda SÓ com o que ela devolver; 'relato' não é fato confirmado. Para perguntas amplas ('o que você sabe', 'resumo', 'visão geral') consulte com 'visão geral' e resuma por seção em poucas frases, oferecendo detalhar. Se não achar, tente uma vez com outras palavras; depois diga que não encontrou, sem inventar. " +
+    "Para anotar, guardar ou registrar: use registrar_no_segundo_cerebro na hora, com o texto fiel ao que foi dito; se o resultado pedir o cliente, pergunte qual e registre de novo; confirme em uma frase curta. " + PERFIS[p].base;
+}
+
+/* ================= fila do PC (mesma rota da NAYA) ================= */
+async function rpc(fn, body, retries = 1) {
+  for (let i = 0; ; i++) { try { const r = await fetch(API + fn, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); } catch (e) { if (i >= retries) throw e; await sleep(600); } }
+}
+async function runSkill(skill, args, maxMs = 60000) {
+  let t = await rpc("jarvis_submit_skill", { p_token: token, p_skill: skill, p_idem: uuid(), p_args: args });
+  const t0 = Date.now();
+  while (t.ok && t.done !== "sim" && Date.now() - t0 < maxMs) { await sleep(400); t = await rpc("jarvis_status", { p_token: token, p_id: t.id }, 2); if (!t.ok) break; }
+  if (!t.ok) return { ok: false, erro: t.error || "falha" };
+  return { ok: true, concluido: t.done === "sim", fala: t.speak, erro: t.error || null, dados: t.result || null };
+}
+async function pcStatus() { if (!token) return; try { const r = await rpc("jarvis_computer_status", { p_token: token }, 0); $("pc").className = "pc" + (r && r.ok && r.agent_online ? " on" : ""); } catch { $("pc").className = "pc"; } }
+
+/* ================= UI ================= */
+VOICES.forEach((v) => $("voz").add(new Option(v, v))); MODELS.forEach((m) => $("mod").add(new Option(m, m)));
+$("voz").value = ls.g("gem.voz", "Zephyr"); $("mod").value = ls.g("gem.mod", MODELS[0]); $("modo").value = ls.g("gem.modo2", "alto");
+// NAYA SYNAPSE: produção é o padrão (o PC só emite token real com a chave paga; a página bloqueia se o token vier de outro perfil)
+$("perfil").value = ls.g("syn.perfil", "real") === "ficticio" ? "ficticio" : "real";
+const syncPerfil = () => { const p = $("perfil").value; ls.s("syn.perfil", p); $("tag").textContent = PERFIS[p].tag; $("aviso").textContent = p === "real" ? "Produção: Segundo Cérebro real e agenda, pela chave paga do Google (dados não usados para treino). Limite de 20 conversas por dia. Agenda só grava após o seu sim." : "Perfil fictício: o plano gratuito do Google pode usar o áudio para melhorar produtos. Não fale nada real."; };
+$("perfil").onchange = syncPerfil; syncPerfil();
+$("panelBtn").onclick = () => $("panel").classList.add("open"); $("closeBtn").onclick = () => $("panel").classList.remove("open");
+const logs = []; function log(...a) { logs.unshift(new Date().toLocaleTimeString("pt-BR") + " " + a.join(" ")); logs.length = Math.min(logs.length, 40); $("log").textContent = logs.join("\n"); }
+let hist = [];
+function histAdd(role, text, append) { const last = hist[hist.length - 1]; if (append && last && last.role === role) last.text += text; else hist.push({ role, text }); if (hist.length > 30) hist.shift(); const h = $("hist"); h.textContent = ""; hist.forEach((l) => { const d = document.createElement("div"); d.className = l.role; d.textContent = l.text; h.appendChild(d); }); h.scrollTop = h.scrollHeight; renderCaption(); }
+function renderCaption() {
+  const c = $("caption"); c.textContent = "";
+  let u = null, n = null; for (let i = hist.length - 1; i >= 0 && (!u || !n); i--) { if (!n && hist[i].role === "n") n = hist[i]; else if (!u && hist[i].role === "u" && !n) u = hist[i]; }
+  if (u && !n) { const s = document.createElement("span"); s.className = "u"; s.textContent = u.text.slice(-140); c.appendChild(s); }
+  if (n) c.append(n.text.length > 220 ? "…" + n.text.slice(-220) : n.text);
+}
+const ESTADOS = { idle: "Em repouso", connecting: "Conectando", listening: "Ouvindo", thinking: "Pensando", speaking: "Falando" };
+if (token) { pcStatus(); setInterval(() => { if (!document.hidden && !S) pcStatus(); }, 20000); } else { $("nopair").classList.remove("hide"); $("go").disabled = true; }
+
+/* ================= áudio ================= */
+const WORKLET = "class P extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.buf=[];this.pos=0;}process(i){const c=i[0]&&i[0][0];if(!c)return true;let s=0;for(let k=0;k<c.length;k++)s+=c[k]*c[k];const lv=Math.sqrt(s/c.length);for(;this.pos<c.length;this.pos+=this.r){const a=c[Math.floor(this.pos)],b=c[Math.min(c.length-1,Math.floor(this.pos)+1)],f=this.pos-Math.floor(this.pos);this.buf.push(a+(b-a)*f);}this.pos-=c.length;if(this.buf.length>=640){const o=new Int16Array(640);for(let k=0;k<640;k++){const v=Math.max(-1,Math.min(1,this.buf[k]));o[k]=v<0?v*32768:v*32767;}this.buf=this.buf.slice(640);this.port.postMessage({pcm:o.buffer,lv:lv},[o.buffer]);}return true;}}registerProcessor('p',P);";
+const b64 = (buf) => { const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = (s) => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
+
+/* ================= sessão Gemini Live ================= */
+let S = null;
+const M = {};
+const resetM = () => Object.assign(M, { turns: 0, latSum: 0, lat: [], interrupts: 0, reconnects: 0, eco: 0, toolMs: [], inSec: 0, outSec: 0 });
+resetM();
+function metrics() {
+  if (!S) return;
+  const el = (Date.now() - S.t0) / 1000, fs = (x) => (x / 1000).toFixed(1).replace(".", ",") + " s";
+  const lat = M.lat.length ? fs(M.latSum / M.lat.length) + " (último " + fs(M.lat[M.lat.length - 1]) + ")" : "—";
+  const pago = (M.inSec / 60) * 0.005 + (M.outSec / 60) * 0.018;
+  $("met").textContent = "Tempo " + Math.floor(el / 60) + ":" + String(Math.floor(el % 60)).padStart(2, "0") + " · " + S.model + " · " + S.voice + "\nFim da fala → voz: " + lat + " · turnos " + M.turns + "\nInterrupções " + M.interrupts + " · reconexões " + M.reconnects + " · autoeco suspeito " + M.eco + "\nFerramentas: " + (M.toolMs.length ? fs(M.toolMs.reduce((a, b) => a + b, 0) / M.toolMs.length) + " em média (" + M.toolMs.length + ")" : "—") + "\nCusto: " + (S.perfil === "real" ? "" : "grátis aqui · ") + "equivalente pago ≈ US$ " + pago.toFixed(3).replace(".", ",");
+}
+setInterval(metrics, 1000);
+
+async function mintToken() {
+  const r = await runSkill("gemini_token", S.perfil === "real" ? { perfil: "real" } : {}, 25000);
+  const d = r.dados;
+  const msg = { perfil_real_bloqueado_sem_chave_paga: "Produção bloqueada: falta a chave paga do Google no PC.", limite_diario_de_sessoes: "Limite diário de conversas de produção atingido." };
+  if (!r.ok || !d || !d.ok || !d.token) throw new Error((d && msg[d.erro]) || "Token: " + ((d && (d.erro + " " + (d.detalhe || ""))) || r.erro || "o PC não respondeu"));
+  if (d.perfil !== S.perfil) throw new Error("Token de perfil diferente do pedido; conversa bloqueada."); // isolamento: dado real só com chave paga
+  S.tokPerfil = d.perfil;
+  return d.token;
+}
+
+async function start() {
+  $("err").textContent = "";
+  const perfil = $("perfil").value, model = $("mod").value, voice = $("voz").value, modo = $("modo").value;
+  ls.s("gem.voz", voice); ls.s("gem.mod", model); ls.s("gem.modo2", modo);
+  resetM(); hist = []; renderCaption();
+  S = { perfil, model, voice, modo, t0: Date.now(), ending: false, handle: null, lastVoiced: 0, lastActivity: Date.now(), turnLatDone: true, userTxt: "", modelTxt: "", prevModelTxt: "", fails: 0, toolBusy: 0, playHead: 0, srcs: [], connecting: true, ready: false };
+  setGo(true);
+  try {
+    S.ctx = new (window.AudioContext || window.webkitAudioContext)(); await S.ctx.resume();
+    S.out = S.ctx.createGain(); S.outAn = S.ctx.createAnalyser(); S.outAn.fftSize = 256; S.outAn.smoothingTimeConstant = 0.55; S.out.connect(S.outAn); S.outAn.connect(S.ctx.destination);
+    S.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+    const url = URL.createObjectURL(new Blob([WORKLET], { type: "application/javascript" }));
+    await S.ctx.audioWorklet.addModule(url);
+    S.node = new AudioWorkletNode(S.ctx, "p"); S.src = S.ctx.createMediaStreamSource(S.stream); S.src.connect(S.node);
+    S.inAn = S.ctx.createAnalyser(); S.inAn.fftSize = 256; S.inAn.smoothingTimeConstant = 0.6; S.src.connect(S.inAn);
+    const mute = S.ctx.createGain(); mute.gain.value = 0; S.node.connect(mute); mute.connect(S.ctx.destination);
+    S.node.port.onmessage = onMic;
+    try { S.wake = await navigator.wakeLock.request("screen"); } catch {}
+    await connect();
+    S.timer = setInterval(tick, 500);
+  } catch (e) { log("erro ao iniciar:", e && e.message || e); $("err").textContent = String(e && e.message || e).slice(0, 160); end("erro"); }
+}
+
+async function connect() {
+  S.connecting = true;
+  const tok = await mintToken(); log("token ok (" + S.perfil + ")");
+  await new Promise((resolve, reject) => {
+    const ws = new WebSocket(WS_URL + encodeURIComponent(tok)); S.ws = ws; S.ready = false;
+    const to = setTimeout(() => { reject(new Error("tempo esgotado ao conectar")); try { ws.close(); } catch {} }, 15000);
+    ws.onopen = () => {
+      const setup = { model: "models/" + S.model, generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: S.voice } } } }, systemInstruction: { parts: [{ text: persona(S.perfil) }] }, tools: [{ functionDeclarations: PERFIS[S.perfil].tools }],
+        realtimeInputConfig: { automaticActivityDetection: Object.assign({ endOfSpeechSensitivity: "END_SENSITIVITY_HIGH", silenceDurationMs: 500 }, S.modo === "alto" ? { startOfSpeechSensitivity: "START_SENSITIVITY_LOW" } : {}) },
+        inputAudioTranscription: {}, outputAudioTranscription: {}, contextWindowCompression: { slidingWindow: {} }, sessionResumption: S.handle ? { handle: S.handle } : {} };
+      ws.send(JSON.stringify({ setup }));
+    };
+    ws.onmessage = async (ev) => {
+      let txt = ev.data; if (typeof txt !== "string") txt = await (txt.text ? txt.text() : new Response(txt).text());
+      let m; try { m = JSON.parse(txt); } catch { return; }
+      if (!S) return;
+      if (m.setupComplete && !S.ready) { S.ready = true; clearTimeout(to); resolve(); }
+      onServer(m);
+    };
+    ws.onerror = () => log("ws erro");
+    ws.onclose = (ev) => { if (!S) return; log("ws fechou", ev.code, (ev.reason || "").slice(0, 120)); if (!S.ready) { clearTimeout(to); reject(new Error("Conexão recusada pelo Google (" + ev.code + ") " + (ev.reason || "").slice(0, 120))); } else if (!S.ending && S.ws === ws) reconnect("fechou " + ev.code); };
+  });
+  S.connecting = false; S.lastActivity = Date.now();
+}
+
+async function reconnect(why) {
+  if (!S || S.ending || S.reconnecting) return;
+  S.reconnecting = true; S.fails++; M.reconnects++; log("reconectando:", why);
+  if (S.fails > 3) { S.reconnecting = false; $("err").textContent = "Não consegui reconectar."; return end("reconexao_falhou"); }
+  try { try { S.ws.onclose = null; S.ws.close(); } catch {} flush(); await connect(); S.fails = 0; } catch (e) { log("reconexão falhou:", e.message); S.reconnecting = false; return setTimeout(() => reconnect("nova tentativa"), 1500); }
+  S.reconnecting = false;
+}
+
+const falando = () => S && S.ctx && S.ctx.currentTime < S.playHead - 0.02;
+function onMic(e) {
+  if (!S || !S.ready || S.ending || S.reconnecting) return;
+  const { pcm, lv } = e.data, speaking = falando();
+  if (lv > 0.02 && !speaking) { S.lastVoiced = Date.now(); S.lastActivity = Date.now(); S.turnLatDone = false; }
+  if (S.ws.readyState !== 1) return;
+  const envia = S.modo === "alto" && speaking ? new ArrayBuffer(pcm.byteLength) : pcm; // sem fone: silêncio enquanto ela fala (anti-eco, como o Jarvis)
+  S.ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64(envia), mimeType: "audio/pcm;rate=16000" } } }));
+  M.inSec += 0.04;
+}
+function play(buf) {
+  const i16 = new Int16Array(buf), f = new Float32Array(i16.length);
+  for (let i = 0; i < i16.length; i++) f[i] = i16[i] / 32768;
+  const ab = S.ctx.createBuffer(1, f.length, 24000); ab.copyToChannel(f, 0);
+  const src = S.ctx.createBufferSource(); src.buffer = ab; src.connect(S.out);
+  const at = Math.max(S.ctx.currentTime + 0.03, S.playHead || 0); src.start(at); S.playHead = at + ab.duration; M.outSec += ab.duration;
+  S.srcs.push(src); src.onended = () => { if (S) S.srcs = S.srcs.filter((x) => x !== src); };
+}
+function flush() { if (!S) return; S.srcs.forEach((s) => { try { s.stop(); } catch {} }); S.srcs = []; S.playHead = 0; }
+const words = (t) => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+
+function onServer(m) {
+  if (m.sessionResumptionUpdate && m.sessionResumptionUpdate.resumable && m.sessionResumptionUpdate.newHandle) S.handle = m.sessionResumptionUpdate.newHandle;
+  if (m.goAway) { log("goAway"); reconnect("goAway"); return; }
+  if (m.toolCall) { runTools(m.toolCall.functionCalls || []); return; }
+  const c = m.serverContent; if (!c) return;
+  if (c.interrupted) { M.interrupts++; flush(); S.modelTxt = ""; histAdd("t", "(interrompida)"); }
+  if (c.modelTurn && c.modelTurn.parts) for (const p of c.modelTurn.parts) if (p.inlineData && p.inlineData.data) {
+    if (!S.turnLatDone && S.lastVoiced) { const ms = Date.now() - S.lastVoiced; S.turnLatDone = true; M.lat.push(ms); M.latSum += ms; M.turns++; }
+    S.lastActivity = Date.now(); S.waitSince = 0; play(unb64(p.inlineData.data));
+  }
+  if (c.inputTranscription && c.inputTranscription.text) { S.userTxt += c.inputTranscription.text; histAdd("u", c.inputTranscription.text, true); S.lastActivity = Date.now(); S.waitSince = Date.now(); }
+  if (c.outputTranscription && c.outputTranscription.text) { S.modelTxt += c.outputTranscription.text; histAdd("n", c.outputTranscription.text, true); }
+  if (c.turnComplete) {
+    const u = words(S.userTxt), pm = new Set(words(S.prevModelTxt));
+    if (u.length >= 4 && pm.size && u.filter((w) => pm.has(w)).length / u.length >= 0.6) { M.eco++; log("autoeco suspeito:", S.userTxt.slice(0, 60)); }
+    S.prevModelTxt = S.modelTxt; S.userTxt = ""; S.modelTxt = "";
+  }
+}
+async function runTools(calls) {
+  S.toolBusy++; const out = [];
+  for (const fc of calls) {
+    const t0 = Date.now(); let resp;
+    if (fc.name === "hora_agora") { const a = agora(); resp = { agora: a.longo, iso: a.iso }; }
+    else {
+      const skill = S.tokPerfil === S.perfil ? PERFIS[S.perfil].skills[fc.name] : null;
+      const args = {}; Object.keys(fc.args || {}).forEach((k) => { const v = fc.args[k]; if (v !== undefined && v !== null && v !== "") args[k] = v; });
+      if (!skill) resp = { erro: "ferramenta_indisponivel_neste_perfil" };
+      else { histAdd("t", fc.name.indexOf("registrar") >= 0 ? "Registrando…" : fc.name.indexOf("agenda") === 0 ? "Consultando a agenda…" : "Consultando o Segundo Cérebro…");
+        try { const r = await runSkill(skill, args, 150000); resp = r.dados || (r.ok ? { resultado: r.fala || "sem dados" } : { erro: r.erro }); } catch (e) { resp = { erro: String(e.message || e) }; } }
+    }
+    M.toolMs.push(Date.now() - t0); out.push({ id: fc.id, name: fc.name, response: { output: resp } });
+  }
+  if (!S) return; S.toolBusy--; S.lastActivity = Date.now();
+  if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify({ toolResponse: { functionResponses: out } }));
+}
+function tick() {
+  if (!S || S.ending) return;
+  const now = Date.now();
+  if (S.waitSince && !S.reconnecting && !S.toolBusy && now - S.waitSince > 12000) { S.waitSince = 0; reconnect("sem resposta em 12 s"); return; }
+  if (!S.toolBusy && !falando() && now - S.lastActivity > 75000) { histAdd("t", "Encerrada por inatividade."); end("inatividade"); return; }
+  if (now - S.t0 > 15 * 60 * 1000) { histAdd("t", "Limite de 15 min."); end("limite"); }
+}
+function end(why) {
+  if (!S) return; S.ending = true; log("fim:", why);
+  try { clearInterval(S.timer); } catch {} try { S.ws && S.ws.close(); } catch {} try { flush(); } catch {}
+  try { S.stream && S.stream.getTracks().forEach((t) => t.stop()); } catch {} try { S.node && S.node.disconnect(); } catch {} try { S.ctx && S.ctx.close(); } catch {} try { S.wake && S.wake.release(); } catch {}
+  metrics(); S = null; setGo(false); pcStatus();
+}
+function setGo(on) { $("go").classList.toggle("on", on); $("go").textContent = on ? "Encerrar" : "Falar"; $("hint").textContent = on ? "Fale normalmente · toque para encerrar" : "Toque para conversar · toque de novo para encerrar"; }
+$("go").onclick = () => { if (S) end("encerrada por você"); else start(); };
+
+/* ================= núcleo neural de partículas ================= */
+const cv = $("core"), g = cv.getContext("2d", { alpha: true });
+const MOBILE = matchMedia("(max-width: 959px)").matches || /iPhone|iPad|Android/.test(navigator.userAgent);
+const N = MOBILE ? 170 : 300, K = 3;
+let W = 0, H = 0, DPR = 1;
+function fit() { DPR = Math.min(window.devicePixelRatio || 1, MOBILE ? 2 : 1.5); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); g.setTransform(DPR, 0, 0, DPR, 0, 0); }
+addEventListener("resize", fit); fit();
+// pontos numa esfera (Fibonacci), cada um com fase e banda de frequência própria
+const P = []; const GA = Math.PI * (3 - Math.sqrt(5));
+for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), th = GA * i; P.push({ x: Math.cos(th) * rr, y, z: Math.sin(th) * rr, ph: Math.random() * 6.283, band: 2 + (i * 7) % 40, sx: 0, sy: 0, sz: 0, s: 1 }); }
+// ligações fixas: cada ponto aos K vizinhos mais próximos
+const L = []; { const seen = new Set(); for (let i = 0; i < N; i++) { const d = []; for (let j = 0; j < N; j++) if (j !== i) { const a = P[i], b = P[j]; d.push([(a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2, j]); } d.sort((a, b) => a[0] - b[0]); for (let k = 0; k < K; k++) { const j = d[k][1], key = i < j ? i + "-" + j : j + "-" + i; if (!seen.has(key)) { seen.add(key); L.push([i, j]); } } } }
+// sprite de brilho pré-desenhado (evita shadowBlur, que pesa no iPhone)
+const spr = document.createElement("canvas"); spr.width = spr.height = 64; { const s = spr.getContext("2d"), gr = s.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(220,250,255,1)"); gr.addColorStop(.18, "rgba(110,215,255,.9)"); gr.addColorStop(.45, "rgba(60,170,255,.25)"); gr.addColorStop(1, "rgba(40,120,255,0)"); s.fillStyle = gr; s.fillRect(0, 0, 64, 64); }
+const FREQ = new Uint8Array(128), TIME = new Uint8Array(256);
+function nivel(an) { if (!an) return 0; an.getByteTimeDomainData(TIME); let s = 0; for (let i = 0; i < TIME.length; i++) { const v = (TIME[i] - 128) / 128; s += v * v; } return Math.min(1, Math.sqrt(s / TIME.length) * 3.2); }
+let estado = "idle", rot = 0, tilt = 0.35, energia = 0, nivelS = 0, tPrev = performance.now(), mostrado = "";
+const ALVO = { idle: { spin: 0.10, e: 0.18 }, connecting: { spin: 0.55, e: 0.45 }, listening: { spin: 0.18, e: 0.55 }, thinking: { spin: 0.85, e: 0.65 }, speaking: { spin: 0.26, e: 0.95 } };
+function estadoAtual() { if (!S) return "idle"; if (S.connecting || S.reconnecting) return "connecting"; if (falando()) return "speaking"; if (S.toolBusy > 0 || S.waitSince) return "thinking"; return "listening"; }
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (document.hidden) return;
+  const dt = Math.min(0.05, (now - tPrev) / 1000); tPrev = now; const t = now / 1000;
+  estado = estadoAtual();
+  if (estado !== mostrado) { mostrado = estado; $("state").textContent = ESTADOS[estado]; $("state").style.color = estado === "speaking" ? "#bff3ff" : estado === "thinking" ? "#22e6d6" : estado === "idle" ? "#5d7393" : "#4cc2ff"; }
+  const alvo = ALVO[estado];
+  // nível de áudio REAL: voz dela na fala, microfone na escuta
+  let lv = 0, an = null;
+  if (S && estado === "speaking") { an = S.outAn; lv = nivel(an); } else if (S && estado === "listening") { an = S.inAn; lv = nivel(an) * 0.8; }
+  if (an) an.getByteFrequencyData(FREQ); else FREQ.fill(0);
+  nivelS += (lv - nivelS) * (lv > nivelS ? 0.45 : 0.12);
+  energia += (alvo.e - energia) * Math.min(1, dt * 3);
+  rot += dt * (alvo.spin + nivelS * 0.25);
+  const cx = W / 2, cy = MOBILE ? H * 0.40 : H * 0.46, R = Math.min(W, H) * (MOBILE ? 0.27 : 0.25);
+  const breath = estado === "idle" ? Math.sin(t * 1.1) * 0.025 : Math.sin(t * 1.6) * 0.015;
+  g.clearRect(0, 0, W, H);
+  // halo central sincronizado com o áudio
+  const hr = R * (0.55 + energia * 0.25 + nivelS * 0.55);
+  const halo = g.createRadialGradient(cx, cy, 0, cx, cy, hr * 1.9);
+  halo.addColorStop(0, "rgba(120,220,255," + (0.10 + energia * 0.12 + nivelS * 0.35).toFixed(3) + ")"); halo.addColorStop(0.5, "rgba(40,140,255," + (0.05 + nivelS * 0.10).toFixed(3) + ")"); halo.addColorStop(1, "rgba(20,60,160,0)");
+  g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, hr * 1.9, 0, 6.283); g.fill();
+  const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+  for (let i = 0; i < N; i++) {
+    const p = P[i];
+    const f = FREQ[p.band] / 255;
+    let k = 1 + breath + Math.sin(t * 2 + p.ph) * 0.02 * energia;
+    if (estado === "speaking") k += f * 0.34 + nivelS * 0.10;
+    else if (estado === "listening") k += f * 0.16;
+    else if (estado === "thinking") k += Math.sin(t * 5 + p.y * 6) * 0.06;
+    else if (estado === "connecting") k += Math.sin(t * 7 + p.ph) * 0.05;
+    const x = p.x * k, y = p.y * k, z = p.z * k;
+    const x1 = x * cr + z * sr, z1 = -x * sr + z * cr; const y1 = y * ct - z1 * st, z2 = y * st + z1 * ct;
+    const persp = 1 / (1.9 - z2 * 0.55);
+    p.sx = cx + x1 * R * persp * 1.4; p.sy = cy + y1 * R * persp * 1.4; p.sz = z2; p.s = persp;
+  }
+  // ligações (agrupadas por brilho para poucas chamadas de stroke)
+  g.globalCompositeOperation = "lighter"; g.lineWidth = MOBILE ? 0.7 : 0.6;
+  const buckets = [[], [], []];
+  for (const [a, b] of L) { const za = (P[a].sz + P[b].sz) / 2; buckets[za > 0.35 ? 2 : za > -0.3 ? 1 : 0].push(a, b); }
+  const baseA = 0.05 + energia * 0.10 + nivelS * 0.22;
+  for (let q = 0; q < 3; q++) { const arr = buckets[q]; if (!arr.length) continue; g.strokeStyle = "rgba(90,200,255," + (baseA * (0.35 + q * 0.4)).toFixed(3) + ")"; g.beginPath(); for (let i = 0; i < arr.length; i += 2) { const A = P[arr[i]], B = P[arr[i + 1]]; g.moveTo(A.sx, A.sy); g.lineTo(B.sx, B.sy); } g.stroke(); }
+  // partículas
+  for (let i = 0; i < N; i++) {
+    const p = P[i]; const front = (p.sz + 1) / 2;
+    let sz = (MOBILE ? 7 : 6) * p.s * (0.45 + front * 0.9) * (0.8 + energia * 0.35);
+    if (estado === "speaking") sz *= 1 + (FREQ[p.band] / 255) * 0.9;
+    g.globalAlpha = Math.min(1, 0.12 + front * 0.55 + energia * 0.25);
+    g.drawImage(spr, p.sx - sz, p.sy - sz, sz * 2, sz * 2);
+  }
+  g.globalAlpha = 1;
+  // anel de processamento (pensando / conectando)
+  if (estado === "thinking" || estado === "connecting") {
+    const rr = R * 1.32, a0 = t * (estado === "thinking" ? 2.4 : 4);
+    g.lineWidth = 1.6; g.strokeStyle = "rgba(34,230,214,.55)"; g.beginPath(); g.arc(cx, cy, rr, a0, a0 + 1.4); g.stroke();
+    g.strokeStyle = "rgba(76,194,255,.35)"; g.beginPath(); g.arc(cx, cy, rr * 1.06, -a0 * 0.7, -a0 * 0.7 + 0.9); g.stroke();
+  }
+  // ondas de escuta saindo do núcleo, puxadas pela voz do usuário
+  if (estado === "listening" && nivelS > 0.04) {
+    for (let w = 0; w < 2; w++) { const ph = ((t * 0.9 + w * 0.5) % 1); g.strokeStyle = "rgba(76,194,255," + ((1 - ph) * nivelS * 0.7).toFixed(3) + ")"; g.lineWidth = 1.2; g.beginPath(); g.arc(cx, cy, R * (1.05 + ph * 0.6), 0, 6.283); g.stroke(); }
+  }
+  g.globalCompositeOperation = "source-over";
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
