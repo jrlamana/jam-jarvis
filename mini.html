@@ -91,6 +91,16 @@ a.link{color:var(--mute)}
   <div style="text-align:center">
     <p class="hint" id="hint">Toque no círculo uma vez e converse normalmente. Para parar, toque de novo.</p>
     <a class="link" href="diagnostico.html">Diagnóstico (modo texto)</a> · <button class="link" id="unpair">Sair deste aparelho</button>
+    <div class="card" id="cap" style="text-align:left">
+      <h2 style="margin:0 0 8px;font-size:16px">Guardar no Segundo Cérebro</h2>
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <select id="capTipo" style="flex:1"><option>Ideia</option><option>Link</option><option>Referência</option><option>Texto</option></select>
+        <select id="capCli" style="flex:2"><option value="CLI-JAM">JAM Produtora (interno)</option><option value="CLI-CNG">Colégio Nova Geração</option><option value="CLI-EC3">Cláudio Soares - EC3 Growth</option><option value="CLI-VID">Videira</option><option value="CLI-VDV">Voz da Verdade</option></select>
+      </div>
+      <textarea id="capTxt" rows="4" maxlength="1400" placeholder="Cole um link, uma ideia ou um texto…" style="width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:var(--fg);background:#0b1424;border:1px solid var(--line);border-radius:12px;padding:10px"></textarea>
+      <div style="margin-top:8px"><button id="capBtn" style="width:100%">Guardar</button></div>
+      <div id="capMsg" class="hint"></div>
+    </div>
     <div id="dbg" class="hide"></div>
   </div>
 </section>
@@ -284,6 +294,24 @@ async function startSession() {
 }
 
 let miniN = 0, miniSum = 0, miniForced = 0;
+{ const b = document.getElementById("capBtn"), msg = document.getElementById("capMsg");
+  const dizer = (t, ok) => { msg.textContent = t; msg.style.color = ok === true ? "#6ee7a8" : ok === false ? "#ff8a8a" : ""; };
+  b.addEventListener("click", async () => {
+    const txt = document.getElementById("capTxt").value.trim();
+    if (txt.length < 8) { dizer("Escreva ou cole pelo menos 8 caracteres.", false); return; }
+    b.disabled = true; dizer("Enviando ao computador…");
+    try {
+      const tipo = document.getElementById("capTipo").value;
+      const r = await runSkill("segundo_cerebro_registrar", { texto: tipo + ": " + txt, cliente: document.getElementById("capCli").value });
+      const d = r && r.dados;
+      if (d && d.registrado) { dizer("Guardado ✓ " + d.evento + (d.situacao === "DUPLICADO" ? " (já existia)" : ""), true); document.getElementById("capTxt").value = ""; }
+      else if (d && d.motivo) dizer("Não guardei: " + d.motivo + (d.aviso ? " — " + d.aviso : ""), false);
+      else if (r && r.ok && !r.concluido) dizer("O computador ainda não respondeu. Confira se o agente está ligado.", false);
+      else dizer("Não guardei: " + ((r && (r.erro || r.resultado)) || "sem resposta"), false);
+    } catch (e) { dizer("Falha ao enviar: " + (e && e.message || e), false); }
+    b.disabled = false;
+  });
+}
 // Guarda de fim de fala: se o microfone ficou em silêncio de verdade e o servidor não fechou o turno, fecha e pede a resposta.
 setInterval(() => {
   if (!S || S.ending || !S.userSpeaking || S.forced) return;
