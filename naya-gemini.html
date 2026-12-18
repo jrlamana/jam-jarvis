@@ -122,6 +122,7 @@ const SC_TOOLS = [
   { name: "registrar_no_segundo_cerebro", description: "Guarda uma informação no Segundo Cérebro (passa pelo Publicador Central). Use quando pedirem para anotar, guardar ou registrar.", parameters: { type: "OBJECT", properties: { texto: S_("O que guardar, fiel ao que foi dito, em frases claras"), cliente: S_("Nome do cliente, se foi dito") }, required: ["texto"] } },
   { name: "hora_agora", description: "Data e hora atuais em São Paulo.", parameters: { type: "OBJECT", properties: {} } },
 ];
+const FIN_TOOL = { name: "consultar_financeiro", description: "Consulta SOMENTE LEITURA ao Financeiro da JAM (fonte oficial: JAM Command Center). resumo = saldo, previsão do mês, receitas e despesas; vencimentos = contas e faturas a pagar (atrasadas e próximos 30 dias); recebimentos = recebido no mês e a receber; despesas = gastos do mês por categoria; apis = assinaturas, APIs, créditos e consumo.", parameters: { type: "OBJECT", properties: { consulta: { type: "STRING", enum: ["resumo", "vencimentos", "recebimentos", "despesas", "apis"], description: "O que consultar" }, mes: S_("AAAA-MM, só se pedirem um mês diferente do atual") }, required: ["consulta"] } };
 const DT = S_("Data e hora LOCAL de São Paulo no formato AAAA-MM-DDTHH:MM. Nunca texto como 'amanhã'.");
 const AGENDA_TOOLS = [
   { name: "agenda_consultar", description: "Lista os compromissos REAIS da Google Agenda entre dois horários.", parameters: { type: "OBJECT", properties: { inicio: DT, fim: DT }, required: ["inicio", "fim"] } },
@@ -130,8 +131,8 @@ const AGENDA_TOOLS = [
   { name: "agenda_alterar", description: "ALTERA um compromisso existente em DUAS FASES. Fase 1 localiza e devolve PRÉVIA (ou opções). Fase 2: só após o 'sim', com evento_ref e as MESMAS mudanças e confirmado=true.", parameters: { type: "OBJECT", properties: { titulo_atual: S_("Palavras do título a achar"), dia: S_("AAAA-MM-DD, se souber"), hora: S_("HH:MM atual, para desempatar"), evento_ref: S_("Código devolvido pela prévia"), novo_titulo: S_("Novo título"), novo_inicio: DT, nova_duracao_min: { type: "INTEGER", description: "Nova duração" }, novo_local: S_("Novo local"), confirmado: { type: "BOOLEAN", description: "true SOMENTE após o 'sim' do usuário" } } } },
 ];
 const PERFIS = {
-  ficticio: { tag: "Teste fictício", skills: { consultar_segundo_cerebro: "ficticio_consultar", registrar_no_segundo_cerebro: "ficticio_registrar" }, tools: SC_TOOLS, base: "Esta é uma versão de TESTE com base de conhecimento FICTÍCIA (clientes como a Orquídea Estúdio). Não fale de dados reais." },
-  real: { tag: "Produção", skills: { consultar_segundo_cerebro: "segundo_cerebro_consultar", registrar_no_segundo_cerebro: "segundo_cerebro_registrar", agenda_consultar: "agenda_consultar", agenda_disponibilidade: "agenda_disponibilidade", agenda_criar: "agenda_criar", agenda_alterar: "agenda_alterar" }, tools: SC_TOOLS.concat(AGENDA_TOOLS),
+  ficticio: { tag: "Teste fictício", skills: { consultar_segundo_cerebro: "ficticio_consultar", registrar_no_segundo_cerebro: "ficticio_registrar", consultar_financeiro: "ficticio_financeiro" }, tools: SC_TOOLS.concat([FIN_TOOL]), base: "Esta é uma versão de TESTE com base de conhecimento FICTÍCIA (clientes como a Orquídea Estúdio). Não fale de dados reais." },
+  real: { tag: "Produção", skills: { consultar_segundo_cerebro: "segundo_cerebro_consultar", registrar_no_segundo_cerebro: "segundo_cerebro_registrar", agenda_consultar: "agenda_consultar", agenda_disponibilidade: "agenda_disponibilidade", agenda_criar: "agenda_criar", agenda_alterar: "agenda_alterar", consultar_financeiro: "financeiro_consultar" }, tools: SC_TOOLS.concat([FIN_TOOL], AGENDA_TOOLS),
     base: "Agenda: use SEMPRE as ferramentas agenda_* (dados reais). Converta 'amanhã', 'sexta', 'às 15' em AAAA-MM-DDTHH:MM com a tabela de dias. Para CRIAR ou ALTERAR: chame primeiro com confirmado=false, leia a prévia em voz alta e peça confirmação; SÓ depois de um 'sim' nesta conversa chame de novo com confirmado=true e os mesmos campos. Só diga que criou ou alterou se o resultado trouxer criado=true ou alterado=true. Não convide pessoas." },
 };
 function persona(p) {
@@ -139,7 +140,8 @@ function persona(p) {
   return "Você é a NAYA (NAYA Synapse), assistente de voz da JAM Produtora, falando com o JR, em português do Brasil. Fale como uma pessoa: natural, calorosa e direta, em frases curtas. Cumprimente UMA única vez no início, com poucas palavras. Depois disso não cumprimente, não se apresente de novo e não encerre com frases como 'posso ajudar em mais algo'. Responda só o que foi perguntado. Nunca fale códigos ou IDs (como NAYA-…, CLI-…, PROJ-…), caminhos ou ressalvas desnecessárias; se a fonte ajudar, diga só o tipo ('um registro de ontem', 'a ficha do cliente'). " +
     "Agora: " + a.longo + " (" + a.iso + ", horário de São Paulo). Dias: " + a.dias + ". Para data e hora, use isso ou a ferramenta hora_agora. " +
     "Segundo Cérebro: para perguntas sobre clientes, projetos, decisões, aprendizados, referências ou o que foi guardado, use consultar_segundo_cerebro e responda SÓ com o que ela devolver; 'relato' não é fato confirmado. Para perguntas amplas ('o que você sabe', 'resumo', 'visão geral') consulte com 'visão geral' e resuma por seção em poucas frases, oferecendo detalhar. Se não achar, tente uma vez com outras palavras; depois diga que não encontrou, sem inventar. " +
-    "Para anotar, guardar ou registrar: use registrar_no_segundo_cerebro na hora, com o texto fiel ao que foi dito; se o resultado pedir o cliente, pergunte qual e registre de novo; confirme em uma frase curta. " + PERFIS[p].base;
+    "Para anotar, guardar ou registrar: use registrar_no_segundo_cerebro na hora, com o texto fiel ao que foi dito; se o resultado pedir o cliente, pergunte qual e registre de novo; confirme em uma frase curta. " +
+    "Financeiro: para saldo, contas a pagar, vencimentos, recebimentos, despesas, assinaturas ou consumo de APIs use consultar_financeiro e responda só com o que ela devolver. É somente leitura: você não paga, transfere, apaga nem altera nada; se pedirem, diga que isso é feito no Command Center. Fale os valores principais e no máximo três itens, oferecendo detalhar. Nunca registre valores financeiros no Segundo Cérebro. " + PERFIS[p].base;
 }
 
 /* ================= fila do PC (mesma rota da NAYA) ================= */
@@ -308,7 +310,7 @@ async function runTools(calls) {
       const skill = S.tokPerfil === S.perfil ? PERFIS[S.perfil].skills[fc.name] : null;
       const args = {}; Object.keys(fc.args || {}).forEach((k) => { const v = fc.args[k]; if (v !== undefined && v !== null && v !== "") args[k] = v; });
       if (!skill) resp = { erro: "ferramenta_indisponivel_neste_perfil" };
-      else { histAdd("t", fc.name.indexOf("registrar") >= 0 ? "Registrando…" : fc.name.indexOf("agenda") === 0 ? "Consultando a agenda…" : "Consultando o Segundo Cérebro…");
+      else { histAdd("t", fc.name.indexOf("registrar") >= 0 ? "Registrando…" : fc.name.indexOf("agenda") === 0 ? "Consultando a agenda…" : fc.name === "consultar_financeiro" ? "Consultando o financeiro…" : "Consultando o Segundo Cérebro…");
         try { const r = await runSkill(skill, args, 150000); resp = r.dados || (r.ok ? { resultado: r.fala || "sem dados" } : { erro: r.erro }); } catch (e) { resp = { erro: String(e.message || e) }; } }
     }
     M.toolMs.push(Date.now() - t0); out.push({ id: fc.id, name: fc.name, response: { output: resp } });
