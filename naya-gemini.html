@@ -157,9 +157,10 @@ async function pcStatus() { if (!token) return; try { const r = await rpc("jarvi
 /* ================= UI ================= */
 VOICES.forEach((v) => $("voz").add(new Option(v, v))); MODELS.forEach((m) => $("mod").add(new Option(m, m)));
 $("voz").value = ls.g("gem.voz", "Zephyr"); $("mod").value = ls.g("gem.mod", MODELS[0]); $("modo").value = ls.g("gem.modo2", "alto");
-if (location.hash === "#producao") $("perfilBox").classList.remove("hide"); // perfil real só aparece de propósito
-$("perfil").value = "ficticio";
-const syncPerfil = () => { const p = $("perfil").value; $("tag").textContent = PERFIS[p].tag; $("aviso").textContent = p === "real" ? "Perfil de produção: usa dados REAIS e exige a chave PAGA (dados não usados para treino). Sem ela, o PC recusa." : "Perfil fictício: o plano gratuito do Google pode usar o áudio para melhorar produtos. Não fale nada real."; };
+if (location.hash === "#producao") ls.s("gem.prodVisivel", "1"); // perfil real só aparece de propósito (e o PC só libera com a chave paga)
+if (ls.g("gem.prodVisivel", "") === "1") $("perfilBox").classList.remove("hide");
+$("perfil").value = ls.g("gem.prodVisivel", "") === "1" ? ls.g("gem.perfil", "ficticio") : "ficticio";
+const syncPerfil = () => { const p = $("perfil").value; ls.s("gem.perfil", p); $("tag").textContent = PERFIS[p].tag; $("aviso").textContent = p === "real" ? "Perfil de produção: usa dados REAIS e exige a chave PAGA (dados não usados para treino). Sem ela, o PC recusa." : "Perfil fictício: o plano gratuito do Google pode usar o áudio para melhorar produtos. Não fale nada real."; };
 $("perfil").onchange = syncPerfil; syncPerfil();
 $("panelBtn").onclick = () => $("panel").classList.add("open"); $("closeBtn").onclick = () => $("panel").classList.remove("open");
 const logs = []; function log(...a) { logs.unshift(new Date().toLocaleTimeString("pt-BR") + " " + a.join(" ")); logs.length = Math.min(logs.length, 40); $("log").textContent = logs.join("\n"); }
@@ -196,7 +197,10 @@ setInterval(metrics, 1000);
 async function mintToken() {
   const r = await runSkill("gemini_token", S.perfil === "real" ? { perfil: "real" } : {}, 25000);
   const d = r.dados;
-  if (!r.ok || !d || !d.ok || !d.token) throw new Error(d && d.erro === "perfil_real_bloqueado_sem_chave_paga" ? "Perfil de produção bloqueado: falta a chave paga no PC." : "Token: " + ((d && (d.erro + " " + (d.detalhe || ""))) || r.erro || "o PC não respondeu"));
+  const msg = { perfil_real_bloqueado_sem_chave_paga: "Produção bloqueada: falta a chave paga do Google no PC.", limite_diario_de_sessoes: "Limite diário de conversas de produção atingido." };
+  if (!r.ok || !d || !d.ok || !d.token) throw new Error((d && msg[d.erro]) || "Token: " + ((d && (d.erro + " " + (d.detalhe || ""))) || r.erro || "o PC não respondeu"));
+  if (d.perfil !== S.perfil) throw new Error("Token de perfil diferente do pedido; conversa bloqueada."); // isolamento: dado real só com chave paga
+  S.tokPerfil = d.perfil;
   return d.token;
 }
 
@@ -301,10 +305,11 @@ async function runTools(calls) {
     const t0 = Date.now(); let resp;
     if (fc.name === "hora_agora") { const a = agora(); resp = { agora: a.longo, iso: a.iso }; }
     else {
-      const skill = PERFIS[S.perfil].skills[fc.name];
+      const skill = S.tokPerfil === S.perfil ? PERFIS[S.perfil].skills[fc.name] : null;
+      const args = {}; Object.keys(fc.args || {}).forEach((k) => { const v = fc.args[k]; if (v !== undefined && v !== null && v !== "") args[k] = v; });
       if (!skill) resp = { erro: "ferramenta_indisponivel_neste_perfil" };
       else { histAdd("t", fc.name.indexOf("registrar") >= 0 ? "Registrando…" : fc.name.indexOf("agenda") === 0 ? "Consultando a agenda…" : "Consultando o Segundo Cérebro…");
-        try { const r = await runSkill(skill, fc.args || {}, 150000); resp = r.dados || (r.ok ? { resultado: r.fala || "sem dados" } : { erro: r.erro }); } catch (e) { resp = { erro: String(e.message || e) }; } }
+        try { const r = await runSkill(skill, args, 150000); resp = r.dados || (r.ok ? { resultado: r.fala || "sem dados" } : { erro: r.erro }); } catch (e) { resp = { erro: String(e.message || e) }; } }
     }
     M.toolMs.push(Date.now() - t0); out.push({ id: fc.id, name: fc.name, response: { output: resp } });
   }
