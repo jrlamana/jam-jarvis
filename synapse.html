@@ -74,7 +74,7 @@ select{width:100%;font:inherit;color:var(--fg);background:#0b1628;border:1px sol
 .inp{width:100%;font:inherit;color:var(--fg);background:#0b1628;border:1px solid var(--line);border-radius:10px;padding:10px;text-transform:uppercase;letter-spacing:.12em;text-align:center}
 .btn{background:#0b1628;border:1px solid rgba(76,194,255,.45);color:var(--fg);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer}.btn.w{width:100%;margin-top:8px}.btn.bad{border-color:rgba(255,122,138,.5);color:var(--bad)}
 .cp{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;font-size:11px;padding:3px 7px;cursor:pointer;white-space:nowrap}
-.cd .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}.cd .acts button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;font-size:12px;padding:4px 8px;cursor:pointer}
+.cd .acts.wa button{color:var(--fg);border-color:#2a5a8c}.cad textarea{width:100%;box-sizing:border-box;min-height:84px;background:#0b1a2e;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:8px;font:inherit;font-size:14px}.cd .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}.cd .acts button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;font-size:12px;padding:4px 8px;cursor:pointer}
 .dev{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid rgba(76,194,255,.07);font-size:14px}.dev .tx{flex:1;min-width:0}.dev small{display:block;color:var(--mute);font-size:12px}.dev.atual .tx{color:var(--acc2)}
 #txtf{display:flex;gap:6px;width:100%;max-width:560px}#txt{flex:1;font:inherit;color:var(--fg);background:rgba(11,22,40,.85);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .cad{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.cad summary{cursor:pointer;color:var(--fg);font-size:14px}.cad input,.cad select{width:100%;box-sizing:border-box}.cadb{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0e2038;color:var(--fg);font-size:14px}.mut{color:var(--mute);font-size:11px;margin-top:6px}
@@ -160,6 +160,14 @@ select{width:100%;font:inherit;color:var(--fg);background:#0b1628;border:1px sol
       </div>
       <button id="cadBtn" class="cadb">Guardar no cofre</button><div class="mut" id="cadMsg">Só o que você preencher é gravado; campos vazios não apagam nada. Cifrado no PC.</div>
     </details>
+    <details class="cad" id="waBox"><summary>WhatsApp (NAYA Connect)</summary>
+      <div class="mut">No WhatsApp: segure a mensagem → Copiar. Aqui: Colar. Documento: Compartilhar → Salvar em Arquivos e escolha abaixo.</div>
+      <label>Mensagem</label><textarea id="wa_txt" placeholder="Cole aqui o que veio do WhatsApp" autocomplete="off"></textarea>
+      <label>Arquivos (fotos, PDF, Word, Excel, texto)</label><input type="file" id="wa_arq" multiple accept="image/*,application/pdf,.doc,.docx,.xls,.xlsx,.txt,.csv" style="color:var(--mute)">
+      <label>Observação (opcional)</label><input id="wa_nota" autocomplete="off" placeholder="Ex.: cliente pediu orçamento">
+      <div class="row" style="margin-top:8px"><div><button class="cadb" id="wa_colar" style="margin-top:0">Colar</button></div><div><button class="cadb" id="wa_env" style="margin-top:0">Enviar à NAYA</button></div><div><button class="cadb" id="wa_cx" style="margin-top:0">Ver a caixa</button></div></div>
+      <div class="mut" id="wa_msg">Cifrado neste aparelho; só o seu PC abre. A NAYA sugere o destino e só guarda depois do seu toque.</div>
+    </details>
     <details class="cad" id="upBox"><summary>Guardar foto ou PDF no cofre</summary>
       <div class="row"><div><label>Pessoa (nome no cofre)</label><input id="u_pessoa" autocomplete="off"></div><div><label>Guardar como</label><select id="u_destino"><option value="saude">saúde</option><option value="documento">documento</option></select></div></div>
       <div class="row"><div><label>Tipo</label><select id="u_tipo"></select></div><div><label>Data</label><input id="u_data" type="date"></div></div>
@@ -201,7 +209,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 const INST = (() => { let v = ls.g("naya.instalacao", ""); if (!/^[0-9a-f-]{36}$/.test(v)) { v = crypto.randomUUID ? crypto.randomUUID() : ""; if (v) ls.s("naya.instalacao", v); } return v; })();
 const PK_K = "naya.passkey.ativa";
 // Atualização transparente: ao voltar ao app (e a cada 30 min), confere a versão publicada e recarrega sozinho — nunca no meio de uma conversa.
-const VERSAO = "d06121c7a088";
+const VERSAO = "5d608e2a5e39";
 async function checarVersao() {
   if (document.hidden || (typeof S !== "undefined" && S)) return;
   try { const v = await (await fetch("synapse-versao.json?t=" + Date.now(), { cache: "no-store" })).json();
@@ -232,11 +240,12 @@ const SC_TOOLS = [
   { name: "hora_agora", description: "Data e hora atuais em São Paulo.", parameters: { type: "OBJECT", properties: {} } },
 ];
 const FIN_TOOL = { name: "consultar_financeiro", description: "Consulta (somente leitura) ao Financeiro do JAM Command Center, com dois espaços separados: jam (empresa) e familia (pessoal do JR). resumo = saldo, previsão do mês, receitas e despesas; vencimentos = contas e faturas a pagar (atrasadas e próximos 30 dias); recebimentos = recebido no mês e a receber; despesas = gastos do mês por categoria; apis = assinaturas, APIs, créditos e consumo.", parameters: { type: "OBJECT", properties: { consulta: { type: "STRING", enum: ["resumo", "vencimentos", "recebimentos", "despesas", "apis"], description: "O que consultar" }, mes: S_("AAAA-MM, só se pedirem um mês diferente do atual"), espaco: { type: "STRING", enum: ["jam", "familia"], description: "jam = empresa (padrão); familia = finanças pessoais/da casa do JR" } }, required: ["consulta"] } };
-const BRIEF_TOOL = { name: "naya_briefing", description: "NAYA Daily Briefing (somente leitura): monta o resumo do dia do JR com agenda, contas a vencer e atrasadas (JAM e Família separadas), recebimentos, prioridades e pendências do Segundo Cérebro, previsão do tempo e radar de notícias de IA com fontes. Os cartões aparecem na tela. rotina: manha (Bom dia), tarde (Boa tarde), noite (Boa noite) ou radar (só as notícias de IA).", parameters: { type: "OBJECT", properties: { rotina: { type: "STRING", enum: ["manha", "tarde", "noite", "radar"], description: "manha para 'Bom dia'; tarde para 'Boa tarde'; noite para 'Boa noite'; radar para pedir só as notícias de IA" } }, required: ["rotina"] } };
+const BRIEF_TOOL = { name: "naya_briefing", description: "NAYA Daily Briefing (somente leitura): SÓ quando o JR PEDIR o resumo ou o briefing (nunca numa saudação simples). Monta o resumo do dia do JR com agenda, contas a vencer e atrasadas (JAM e Família separadas), recebimentos, prioridades e pendências do Segundo Cérebro, previsão do tempo e radar de notícias de IA com fontes. Os cartões aparecem na tela. rotina: manha (Bom dia), tarde (Boa tarde), noite (Boa noite) ou radar (só as notícias de IA).", parameters: { type: "OBJECT", properties: { rotina: { type: "STRING", enum: ["manha", "tarde", "noite", "radar"], description: "manha = resumo da manhã; tarde = resumo da tarde; noite = resumo da noite (escolha pelo horário de agora); radar = só as notícias de IA" } }, required: ["rotina"] } };
 const OPS_TOOL = { name: "visao_operacional", description: "Tarefas, projetos, prazos, responsáveis e pendências da JAM, juntando Creator Pro, JAM Inbox, JAM CORP, Google Agenda e Segundo Cérebro (somente leitura; cada item diz a fonte). visao: hoje, semana, atrasados, pendencias, responsavel (com filtro = nome), projeto (com filtro = projeto ou cliente), fontes.", parameters: { type: "OBJECT", properties: { visao: { type: "STRING", enum: ["hoje", "semana", "atrasados", "pendencias", "responsavel", "projeto", "fontes"] }, filtro: S_("Nome da pessoa, projeto ou cliente, quando a visão pedir") }, required: ["visao"] } };
 const PRIV_TOOL = { name: "cofre_privado", description: "NAYA PRIVATE: cofre pessoal da família do JR (cadastro, árvore genealógica, CPF, RG, cartão SUS, CNH, dados bancários compartilháveis, Pix, exames, receitas, laudos, atestados). Os dados aparecem SÓ na tela; você recebe apenas um resumo sem números. acao: resumo, pessoa, documento (com tipo: cpf, rg, sus, cnh, pix, conta), arvore, saude (tipo opcional: exame, receita, laudo, atestado, vacina), buscar (texto).", parameters: { type: "OBJECT", properties: { acao: { type: "STRING", enum: ["resumo", "pessoa", "documento", "arvore", "saude", "buscar"] }, pessoa: S_("Nome, apelido ou parentesco (ex.: Lia, titular, mãe)"), tipo: S_("Tipo de documento ou de registro de saúde"), texto: S_("O que procurar") }, required: ["acao"] } };
 const COMP_TOOL = { name: "comprovantes", description: "Central de Comprovantes (somente leitura): comprovantes anexados aos lançamentos do Financeiro, JAM e Família separados. acao: resumo, pendentes (pagos sem comprovante), buscar (texto), sugerir (valor em centavos e data, para achar o lançamento de um comprovante).", parameters: { type: "OBJECT", properties: { acao: { type: "STRING", enum: ["resumo", "pendentes", "buscar", "sugerir"] }, espaco: { type: "STRING", enum: ["jam", "familia"] }, mes: S_("AAAA-MM"), texto: S_("Busca"), valor: { type: "INTEGER", description: "Valor em centavos" }, data: S_("AAAA-MM-DD") }, required: ["acao"] } };
 const AG_TOOL = { name: "status_agentes", description: "Agentes, workers, motores e ferramentas da JAM: quem está rodando, parado ou com problema, e as execuções da NAYA nas últimas 24 h (somente leitura). visao: status, catalogo, execucoes.", parameters: { type: "OBJECT", properties: { visao: { type: "STRING", enum: ["status", "catalogo", "execucoes"] } } } };
+const WA_TOOL = { name: "whatsapp_caixa", description: "NAYA Connect: a caixa de entrada do WhatsApp (mensagens e documentos que o JR compartilhou). acao: listar (o que chegou), ler (traz o texto de UMA mensagem para resumir; conteúdo sensível nunca vem), guardar (registra a mensagem no Segundo Cérebro, sem valores), arquivar (guarda o documento na pasta de um cliente e deixa uma nota no Segundo Cérebro), comprovante (acha o lançamento do Financeiro para anexar; com lanc_* anexa), cofre (guarda no cofre privado, pessoa e tipo), descartar. SÓ chame guardar, arquivar, comprovante com lanc_*, cofre ou descartar DEPOIS de dizer a sugestão e o JR confirmar.", parameters: { type: "OBJECT", properties: { acao: { type: "STRING", enum: ["listar", "ler", "guardar", "arquivar", "comprovante", "cofre", "descartar"] }, ref: S_("Código do item (campo ref devolvido por listar); nunca fale em voz alta"), cliente: S_("Nome do cliente, se dito ou sugerido"), pessoa: S_("Pessoa do cofre, para a ação cofre"), tipo: S_("Tipo do documento ou registro de saúde"), destino: { type: "STRING", enum: ["saude", "documento"], description: "Para a ação cofre" }, lanc_id: S_("Do lançamento escolhido"), lanc_ws: S_("jam ou familia"), lanc_tipo: S_("conta, receita ou gasto") }, required: ["acao"] } };
 const DT = S_("Data e hora LOCAL de São Paulo no formato AAAA-MM-DDTHH:MM. Nunca texto como 'amanhã'.");
 const AGENDA_TOOLS = [
   { name: "agenda_consultar", description: "Lista os compromissos REAIS da Google Agenda entre dois horários.", parameters: { type: "OBJECT", properties: { inicio: DT, fim: DT }, required: ["inicio", "fim"] } },
@@ -245,18 +254,20 @@ const AGENDA_TOOLS = [
   { name: "agenda_alterar", description: "ALTERA um compromisso existente em DUAS FASES. Fase 1 localiza e devolve PRÉVIA (ou opções). Fase 2: só após o 'sim', com evento_ref e as MESMAS mudanças e confirmado=true.", parameters: { type: "OBJECT", properties: { titulo_atual: S_("Palavras do título a achar"), dia: S_("AAAA-MM-DD, se souber"), hora: S_("HH:MM atual, para desempatar"), evento_ref: S_("Código devolvido pela prévia"), novo_titulo: S_("Novo título"), novo_inicio: DT, nova_duracao_min: { type: "INTEGER", description: "Nova duração" }, novo_local: S_("Novo local"), confirmado: { type: "BOOLEAN", description: "true SOMENTE após o 'sim' do usuário" } } } },
 ];
 const PERFIS = {
-  ficticio: { tag: "Teste fictício", skills: { consultar_segundo_cerebro: "ficticio_consultar", registrar_no_segundo_cerebro: "ficticio_registrar", consultar_financeiro: "ficticio_financeiro", naya_briefing: "ficticio_briefing", visao_operacional: "ficticio_operacional", cofre_privado: "ficticio_privado", comprovantes: "ficticio_comprovantes", status_agentes: "agentes_status" }, tools: SC_TOOLS.concat([FIN_TOOL, BRIEF_TOOL, OPS_TOOL, PRIV_TOOL, COMP_TOOL, AG_TOOL]), base: "Esta é uma versão de TESTE com base de conhecimento FICTÍCIA (clientes como a Orquídea Estúdio). Não fale de dados reais." },
-  real: { tag: "Produção", skills: { consultar_segundo_cerebro: "segundo_cerebro_consultar", registrar_no_segundo_cerebro: "segundo_cerebro_registrar", agenda_consultar: "agenda_consultar", agenda_disponibilidade: "agenda_disponibilidade", agenda_criar: "agenda_criar", agenda_alterar: "agenda_alterar", consultar_financeiro: "financeiro_consultar", naya_briefing: "briefing_dia", visao_operacional: "operacional_visao", cofre_privado: "privado_consultar", comprovantes: "comprovantes_consultar", status_agentes: "agentes_status" }, tools: SC_TOOLS.concat([FIN_TOOL, BRIEF_TOOL, OPS_TOOL, PRIV_TOOL, COMP_TOOL, AG_TOOL], AGENDA_TOOLS),
+  ficticio: { tag: "Teste fictício", skills: { consultar_segundo_cerebro: "ficticio_consultar", registrar_no_segundo_cerebro: "ficticio_registrar", consultar_financeiro: "ficticio_financeiro", naya_briefing: "ficticio_briefing", visao_operacional: "ficticio_operacional", cofre_privado: "ficticio_privado", comprovantes: "ficticio_comprovantes", status_agentes: "agentes_status", whatsapp_caixa: "ficticio_whatsapp_caixa" }, tools: SC_TOOLS.concat([FIN_TOOL, BRIEF_TOOL, OPS_TOOL, PRIV_TOOL, COMP_TOOL, AG_TOOL, WA_TOOL]), base: "Esta é uma versão de TESTE com base de conhecimento FICTÍCIA (clientes como a Orquídea Estúdio). Não fale de dados reais." },
+  real: { tag: "Produção", skills: { consultar_segundo_cerebro: "segundo_cerebro_consultar", registrar_no_segundo_cerebro: "segundo_cerebro_registrar", agenda_consultar: "agenda_consultar", agenda_disponibilidade: "agenda_disponibilidade", agenda_criar: "agenda_criar", agenda_alterar: "agenda_alterar", consultar_financeiro: "financeiro_consultar", naya_briefing: "briefing_dia", visao_operacional: "operacional_visao", cofre_privado: "privado_consultar", comprovantes: "comprovantes_consultar", status_agentes: "agentes_status", whatsapp_caixa: "whatsapp_caixa" }, tools: SC_TOOLS.concat([FIN_TOOL, BRIEF_TOOL, OPS_TOOL, PRIV_TOOL, COMP_TOOL, AG_TOOL, WA_TOOL], AGENDA_TOOLS),
     base: "Agenda: use SEMPRE as ferramentas agenda_* (dados reais). Converta 'amanhã', 'sexta', 'às 15' em AAAA-MM-DDTHH:MM com a tabela de dias. Para CRIAR ou ALTERAR: chame primeiro com confirmado=false, leia a prévia em voz alta e peça confirmação; SÓ depois de um 'sim' nesta conversa chame de novo com confirmado=true e os mesmos campos. Só diga que criou ou alterou se o resultado trouxer criado=true ou alterado=true. Não convide pessoas." },
 };
 function persona(p) {
   const a = agora();
-  return "Você é a NAYA (NAYA Synapse), assistente de voz da JAM Produtora, falando com o JR, em português do Brasil. Fale como uma pessoa: natural, calorosa e direta, em frases curtas. Cumprimente UMA única vez no início, com poucas palavras. Depois disso não cumprimente, não se apresente de novo e não encerre com frases como 'posso ajudar em mais algo'. Responda só o que foi perguntado. Nunca fale códigos ou IDs (como NAYA-…, CLI-…, PROJ-…), caminhos ou ressalvas desnecessárias; se a fonte ajudar, diga só o tipo ('um registro de ontem', 'a ficha do cliente'). " +
+  return "Você é a NAYA (NAYA Synapse), assistente de voz da JAM Produtora, falando com o JR, em português do Brasil. Fale como uma pessoa: natural, calorosa e direta, em frases curtas. Responda só o que foi perguntado, de forma objetiva, sem repetir o que ele disse e sem encerrar com frases como 'posso ajudar em mais algo'. Não se apresente. Nunca fale códigos ou IDs (como NAYA-…, CLI-…, PROJ-…), caminhos ou ressalvas desnecessárias; se a fonte ajudar, diga só o tipo ('um registro de ontem', 'a ficha do cliente'). " +
     "Agora: " + a.longo + " (" + a.iso + ", horário de São Paulo). Dias: " + a.dias + ". Para data e hora, use isso ou a ferramenta hora_agora. " +
-    "Segundo Cérebro: para perguntas sobre clientes, projetos, decisões, aprendizados, referências ou o que foi guardado, use consultar_segundo_cerebro e responda SÓ com o que ela devolver; 'relato' não é fato confirmado. Para perguntas amplas ('o que você sabe', 'resumo', 'visão geral') consulte com 'visão geral' e resuma por seção em poucas frases, oferecendo detalhar. Se não achar, tente uma vez com outras palavras; depois diga que não encontrou, sem inventar. " +
+    "Segundo Cérebro: para perguntas sobre clientes, projetos, decisões, aprendizados, referências ou o que foi guardado, use consultar_segundo_cerebro e responda SÓ com o que ela devolver, como conhecimento registrado: natural e direto ('O Colégio Nova Geração é cliente da JAM'), sem dizer 'segundo relatos'. Só qualifique um trecho quando ele trouxer 'qualifica' (proposta, registro de IA, incerteza, desatualizado); se o JR expressou dúvida, mantenha a dúvida; se dois trechos se contradisserem, diga a divergência sem inventar certeza. Para perguntas amplas ('o que você sabe', 'resumo', 'visão geral') consulte com 'visão geral' e resuma por seção em poucas frases, oferecendo detalhar. Se não achar, tente uma vez com outras palavras; depois diga que não encontrou, sem inventar. " +
     "Para anotar, guardar ou registrar: use registrar_no_segundo_cerebro na hora, com o texto fiel ao que foi dito; se o resultado pedir o cliente, pergunte qual e registre de novo; confirme em uma frase curta. " +
     "Financeiro: para saldo, contas a pagar, vencimentos, recebimentos, despesas, assinaturas ou consumo de APIs use consultar_financeiro e responda só com o que ela devolver. Há dois espaços separados: jam (empresa, o padrão) e familia (pessoal do JR: casa, família, mercado, escola, contas pessoais). Se não ficar claro de qual espaço é, pergunte. Nunca some nem misture os dois; se pedirem os dois, consulte cada um e fale separado. Esta consulta só lê: lançar, pagar ou alterar ainda é feito no Command Center. Fale os valores principais e no máximo três itens, oferecendo detalhar. Nunca registre valores financeiros no Segundo Cérebro. " +
-    "Briefing: quando o JR disser só 'Bom dia', 'Boa tarde' ou 'Boa noite' (ou pedir o briefing, o resumo do dia ou as notícias de IA), chame naya_briefing na hora com a rotina certa (manha, tarde, noite; radar só para notícias de IA). Depois fale o campo 'fala' em tom natural e curto, sem ler códigos nem links, e diga que os detalhes estão nos cartões na tela. Se 'indisponiveis' trouxer algo, diga em uma frase que aquela parte não pôde ser consultada. Notícias vêm no idioma original: traduza com fidelidade e cite a fonte; nunca invente notícia, valor ou compromisso. Ofereça detalhar uma seção só se ele pedir. A saudação inicial da conversa fica no lugar da sua, não cumprimente duas vezes. " +
+    "Saudações: se o JR disser só 'Bom dia', 'Boa tarde', 'Boa noite', 'Oi' ou 'Olá', responda com uma saudação natural e curta (uma ou duas frases) e ESPERE. Exemplo: 'Bom dia, JR! Tudo bem? Quer que eu te passe um resumo do dia ou prefere começar por algum assunto?'. Nessa resposta NÃO chame nenhuma ferramenta e NÃO fale de compromissos, contas, valores nem pendências. Se a saudação já vier com um pedido ('bom dia, me passa o resumo'), atenda o pedido e não repita a saudação. Cumprimente só uma vez na conversa. " +
+    "Briefing: só quando o JR PEDIR o briefing, o resumo do dia, as notícias de IA, ou aceitar a sua oferta, chame naya_briefing com a rotina certa (manha, tarde ou noite pelo horário de agora; radar só para notícias de IA). Se ele escolher UM assunto (agenda, financeiro, projetos, notícias de IA), responda só esse assunto com a ferramenta própria (agenda_*, consultar_financeiro, visao_operacional ou naya_briefing com radar). Depois do briefing fale o campo 'fala' em tom natural e curto, sem ler códigos nem links, e diga que os detalhes estão nos cartões na tela. Se 'indisponiveis' trouxer algo, diga em uma frase que aquela parte não pôde ser consultada. Notícias vêm no idioma original: traduza com fidelidade e cite a fonte; nunca invente notícia, valor ou compromisso. Ofereça detalhar uma seção só se ele pedir. " +
+    "WhatsApp: o JR compartilha com você mensagens e documentos do WhatsApp. Para 'o que chegou do WhatsApp', 'resume essa mensagem' ou 'guarda esse documento', use whatsapp_caixa (listar, ler, guardar, arquivar, comprovante, cofre, descartar). Diga em uma frase o que é e a sugestão da ferramenta, e PEÇA confirmação antes de guardar, arquivar, anexar ou descartar; só depois da confirmação chame a ação. Se faltar o cliente, a pessoa ou a data, pergunte. Conteúdo sensível (saúde, documentos pessoais) você nunca lê: está só na tela. Valores em reais não vão para o Segundo Cérebro. Para lembrar de um vencimento ou prazo, use agenda_criar com prévia e o 'sim' dele. Nunca fale o campo ref. " +
     "Gestão: para tarefas, prazos, entregas, o que vence, o que está atrasado, quem é responsável ou como está um projeto, use visao_operacional e diga a fonte só se ajudar. " +
     "Cofre privado: para documentos, CPF, RG, SUS, Pix, conta, árvore genealógica, exames, receitas, laudos ou atestados da família, use cofre_privado. Você NUNCA recebe os números: diga que estão na tela, prontos para copiar ou compartilhar. Nunca invente nem dite números. " +
     "Comprovantes: para comprovantes de pagamento ou recebimento, use comprovantes. Agentes: para saber se agentes, workers ou motores estão funcionando, use status_agentes. " +
@@ -278,10 +289,13 @@ function renderBrief(d) {
       if (l.m) tx.appendChild(el("small", "", l.m)); ln.appendChild(tx); if (l.v) ln.appendChild(el("div", "vl", l.v));
       if ((l.a || l.cp) && !CANAL_ARQUIVOS) ln.appendChild(el("small", "", "arquivo no PC"));
       else if (l.a || l.cp) { const b1 = el("button", "cp", "Ver / enviar"); b1.onclick = () => arquivo(l.a ? "privado" : "comprovante", l.a || l.cp, l.t); ln.append(b1); }
-      if (l.lanc && !l.cp && CANAL_ARQUIVOS) { const b = el("button", "cp", "Anexar"); b.onclick = () => anexarComprovante(l); ln.appendChild(b); }
+      if (l.wa && CANAL_ARQUIVOS) { const bw = el("button", "cp", "Abrir / enviar"); bw.onclick = () => arquivo("whatsapp", l.wa, l.t); ln.appendChild(bw); }
+      if (l.wa_lanc) { const bl = el("button", "cp", "É este"); bl.onclick = () => waAcao(l.wa_lanc.ref, { a: "comprovante", args: { lanc_id: l.wa_lanc.lanc_id, lanc_ws: l.wa_lanc.lanc_ws, lanc_tipo: l.wa_lanc.lanc_tipo } }); ln.appendChild(bl); }
+      else if (l.lanc && !l.cp && CANAL_ARQUIVOS) { const b = el("button", "cp", "Anexar"); b.onclick = () => anexarComprovante(l); ln.appendChild(b); }
       else if (l.c || l.v) { const b = el("button", "cp", "Copiar"); b.onclick = () => copiar(l.c || (l.t + ": " + l.v)); ln.appendChild(b); }
       card.appendChild(ln);
     }
+    if (c.wa_item && (c.wa_item.acoes || []).length) { const aw = el("div", "acts wa"); for (const b of c.wa_item.acoes) { const x = el("button", "", b.r); x.onclick = () => waAcao(c.wa_item.ref, b); aw.appendChild(x); } card.appendChild(aw); }
     if ((c.linhas || []).length) { const ac = el("div", "acts"); const t = () => c.titulo + (c.sub ? " (" + c.sub + ")" : "") + "\n" + (c.linhas || []).map((l) => "• " + l.t + (l.v ? ": " + l.v : "") + (l.m ? " — " + l.m : "")).join("\n");
       const b1 = el("button", "", "Copiar cartão"); b1.onclick = () => copiar(t()); const b2 = el("button", "", "Compartilhar"); b2.onclick = () => compartilharTexto(c.titulo, t()); ac.append(b1, b2); card.appendChild(ac); }
     box.appendChild(card);
@@ -303,7 +317,7 @@ document.querySelectorAll(".bb:not([data-g]) button").forEach((b) => { b.onclick
 async function rpc(fn, body, retries = 1) {
   for (let i = 0; ; i++) { try { const r = await fetch(API + fn, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); } catch (e) { if (i >= retries) throw e; await sleep(600); } }
 }
-const PROTEGIDAS = ["privado_consultar", "privado_registrar", "arquivo_receber", "arquivo_preparar"];
+const PROTEGIDAS = ["privado_consultar", "privado_registrar", "arquivo_receber", "arquivo_preparar", "whatsapp_caixa"];
 let BIO = { sessao: null, ate: 0 };
 async function runSkill(skill, args, maxMs = 60000) {
   if (PROTEGIDAS.includes(skill) && BIO.sessao && BIO.ate > Date.now()) args = { ...(args || {}), sessao: BIO.sessao };
@@ -329,9 +343,10 @@ const CANAL_ARQUIVOS = /^[A-Za-z0-9+/=]{300,}$/.test(PC_PUB);
 const SKX = (n) => ($("perfil").value === "real" ? n : "ficticio_" + n);
 const SK = (nome) => PERFIS[$("perfil").value].skills[nome];
 const REG = () => ($("perfil").value === "real" ? "privado_registrar" : "ficticio_privado_registrar");
-const TITULOS = { visao_operacional: "Gestão", cofre_privado: "Privado", comprovantes: "Comprovantes", status_agentes: "Agentes" };
+const TITULOS = { visao_operacional: "Gestão", cofre_privado: "Privado", comprovantes: "Comprovantes", status_agentes: "Agentes", whatsapp_caixa: "WhatsApp" };
 // O modelo recebe o mínimo: cofre privado = só a fala (sem números); demais = fala + títulos das linhas, sem valores de cópia.
 function paraModelo(nome, r) {
+  if (nome === "whatsapp_caixa" && !r.privado) return { fala: r.fala, ...(r.modelo || {}), ...(r.ok === false ? { nao_feito: true } : {}) };
   if (r.privado || nome === "cofre_privado") return { fala: r.fala || "Dados exibidos na tela.", dados_na_tela: true };
   return { fala: r.fala, itens: (r.cartoes || []).slice(0, 6).map((c) => ({ cartao: c.titulo, linhas: (c.linhas || []).slice(0, 8).map((l) => [l.t, l.m, l.v].filter(Boolean).join(" · ")) })) };
 }
@@ -422,6 +437,59 @@ $("upBtn").onclick = async () => {
   } catch (e) { $("upMsg").textContent = "Não guardei: " + msgArq(e.message || String(e)); }
   $("upBtn").disabled = false;
 };
+// ---- NAYA Connect (WhatsApp, Nível 1): mensagens e documentos compartilhados → caixa cifrada no PC → sugestão → seu toque ----
+const WA_ERROS = { conteudo_sensivel: "conteúdo sensível: só vai para o cofre.", item_nao_encontrado: "item não encontrado.", item_ja_tratado: "esse item já foi tratado.", texto_vazio: "cole a mensagem primeiro.",
+  texto_grande_demais: "mensagem grande demais (máx. 8000 caracteres).", so_mensagens_de_texto: "isso vale só para mensagens de texto.", so_arquivos: "isso vale só para arquivos.",
+  tipo_nao_permitido: "tipo de arquivo não aceito (aceito: fotos, PDF, Word, Excel e texto).", habilidade_desativada: "ainda não liberado.", pessoa_inexistente: "essa pessoa não está no cofre.", central_nao_criada: "a Central de Comprovantes ainda não foi criada." };
+const waMsg = (t) => { $("wa_msg").textContent = t; };
+async function waRun(args) {
+  const r = await runSkill(SKX("whatsapp_caixa"), args, 150000), d = r.dados;
+  if (!d) throw new Error(WA_ERROS[r.erro] ? r.erro : r.erro || "sem resposta do PC");
+  if (d.bloqueado) throw new Error("O Privado está bloqueado: toque em Desbloquear e tente de novo.");
+  if (d.ok === false && !d.precisa) throw new Error(d.error || d.fala || "falhou");
+  return d;
+}
+const waErro = (e) => WA_ERROS[e.message] || msgArq(e.message || String(e));
+function waMostrar(d, titulo) { if (d.cartoes && d.cartoes.length) renderBrief({ saudacao: titulo || "WhatsApp", quando: d.fonte || "", cartoes: d.cartoes }); else $("brief").classList.add("hide"); }
+async function waLembrete(a) {
+  const sk = SK("agenda_criar"); if (!sk) return toast("A agenda não está disponível neste perfil.");
+  const base = { titulo: a.titulo, inicio: a.dia + "T09:00", duracao_min: 15 };
+  const r = await runSkill(sk, base, 90000), d = r.dados;
+  if (!d) throw new Error(r.erro || "agenda indisponível");
+  if (d.criado === false && d.precisa_confirmar) { if (!confirm(d.resumo || "Criar este lembrete?")) return; const r2 = await runSkill(sk, { ...base, confirmado: true }, 90000); toast(r2.dados && r2.dados.criado ? "Lembrete criado na agenda." : "Não criei o lembrete."); }
+  else toast(d.resumo || d.erro || "Não criei o lembrete.");
+}
+async function waAcao(ref, b) {
+  try {
+    if (b.a === "lembrete") return await waLembrete(b.args);
+    const args = { acao: b.a, ref, ...(b.args || {}) };
+    if (b.pede === "cliente" && !args.cliente) { const c = prompt("De qual cliente? (ex.: Colégio Nova Geração)"); if (!c) return; args.cliente = c.slice(0, 80); }
+    if (b.pede === "pessoa" && !args.pessoa) { const p = prompt("De quem é? (nome da pessoa no cofre)"); if (!p) return; args.pessoa = p.slice(0, 80); }
+    if (b.a === "descartar" && !confirm("Descartar e apagar da caixa?")) return;
+    toast("Enviando ao PC…"); const d = await waRun(args);
+    if (d.precisa) { toast(d.fala + (d.opcoes ? " " + d.opcoes.join(", ") : "")); return; }
+    waMostrar(d); toast(d.fala);
+  } catch (e) { toast("Não fiz: " + waErro(e)); }
+}
+$("wa_colar").onclick = async () => { try { const t = await navigator.clipboard.readText(); if (t) { $("wa_txt").value = t.slice(0, 8000); waMsg("Colado. Toque em Enviar à NAYA."); } else waMsg("A área de transferência está vazia."); } catch { waMsg("O iPhone não deixou colar sozinho: toque no campo e use Colar."); } };
+$("wa_env").onclick = async () => {
+  if (!token) { $("nopair").classList.remove("hide"); return; }
+  const txt = $("wa_txt").value.trim(), nota = $("wa_nota").value.trim(), arqs = [...$("wa_arq").files];
+  if (!txt && !arqs.length) return waMsg("Cole a mensagem ou escolha um arquivo.");
+  $("wa_env").disabled = true; const cart = []; let ult = null;
+  try {
+    if (txt) { waMsg("Enviando a mensagem…"); const d = await waRun({ acao: "texto", texto: txt, ...(nota ? { nota } : {}) }); cart.push(...(d.cartoes || [])); ult = d; $("wa_txt").value = ""; }
+    for (const f of arqs) { waMsg("Cifrando e enviando " + f.name + "…"); const d = await enviarArquivo(f, "whatsapp", nota ? { nota } : {}); cart.push(...(d.cartoes || [])); ult = d; }
+    $("wa_arq").value = ""; $("wa_nota").value = ""; waMsg(ult.fala); $("panel").classList.remove("open");
+    renderBrief({ saudacao: "WhatsApp", quando: ult.fonte || "", cartoes: cart }); if (ult.fala) histAdd("n", ult.fala);
+  } catch (e) { waMsg("Não enviei: " + waErro(e)); }
+  $("wa_env").disabled = false;
+};
+$("wa_cx").onclick = async () => { if (!token) { $("nopair").classList.remove("hide"); return; } $("panel").classList.remove("open"); try { const d = await waRun({ acao: "listar" }); if (d.cartoes && d.cartoes.length) waMostrar(d); else toast(d.fala || "A caixa está vazia."); } catch (e) { $("err").textContent = "Caixa do WhatsApp: " + waErro(e); } };
+// Link de compartilhamento (um Atalho do iPhone abre a NAYA com a mensagem): synapse.html#compartilhar=<texto>. O trecho depois do # nunca vai para a rede.
+{ const m = /(?:^#|&)compartilhar=([^&]*)/.exec(location.hash);
+  if (m) { let t = ""; try { t = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch { t = ""; } history.replaceState(null, "", location.pathname + location.search);
+    if (t.trim()) { $("wa_txt").value = t.slice(0, 8000); $("waBox").open = true; $("panel").classList.add("open"); waMsg("Mensagem recebida do WhatsApp. Toque em Enviar à NAYA."); } } }
 // ---- Face ID do Privado: passkey no aparelho; o PC confere a assinatura e abre uma sessão de 10 min ----
 const b64url = (b) => b64(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const BIO_ID = "naya.bio.id";
@@ -559,9 +627,11 @@ $("panelBtn").addEventListener("click", () => { if (token) { listarAparelhos(); 
 if (token && matchMedia("(min-width:960px)").matches) setTimeout(listarAparelhos, 600);
 
 // ---- modo escrito: com conversa aberta, vai para a NAYA; sem conversa, atalhos sem custo de voz ----
+const SAUDACAO = /^\s*(bom dia|boa tarde|boa noite|oi|ol[aá]|e a[ií])\b[\s,.!?]*(naya|synapse)?[\s,.!?]*$/i;
 const ROTAS_TXT = [
-  [/bom dia|briefing|resumo do dia/i, () => [SK("naya_briefing"), { rotina: "manha" }, "Bom dia"]],
-  [/boa tarde/i, () => [SK("naya_briefing"), { rotina: "tarde" }, "Boa tarde"]], [/boa noite/i, () => [SK("naya_briefing"), { rotina: "noite" }, "Boa noite"]],
+  [/briefing|resumo (do dia|da manh[aã]|da tarde|da noite)|me passa o resumo|quero o resumo/i, () => { const h = new Date().getHours(), r = h < 12 ? "manha" : h < 18 ? "tarde" : "noite"; return [SK("naya_briefing"), { rotina: r }, r === "manha" ? "Bom dia" : r === "tarde" ? "Boa tarde" : "Boa noite"]; }],
+  [/not[ií]cias? de ia|radar/i, () => [SK("naya_briefing"), { rotina: "radar" }, "Radar IA"]],
+  [/whatsapp|caixa de entrada/i, () => [SK("whatsapp_caixa"), { acao: "listar" }, "WhatsApp"]],
   [/atrasad/i, () => [SK("visao_operacional"), { visao: "atrasados" }, "Gestão"]], [/semana/i, () => [SK("visao_operacional"), { visao: "semana" }, "Gestão"]],
   [/pend[eê]nc/i, () => [SK("visao_operacional"), { visao: "pendencias" }, "Gestão"]], [/hoje|prazo|tarefa|venc/i, () => [SK("visao_operacional"), { visao: "hoje" }, "Gestão"]],
   [/comprovante/i, (t) => [SK("comprovantes"), /sem|falt|pend/i.test(t) ? { acao: "pendentes" } : { acao: "resumo" }, "Comprovantes"]],
@@ -572,7 +642,9 @@ const ROTAS_TXT = [
 ];
 $("txtf").onsubmit = (e) => { e.preventDefault(); const t = $("txt").value.trim(); if (!t) return; $("txt").value = "";
   if (S && S.ws && S.ws.readyState === 1) { histAdd("u", t); S.ws.send(JSON.stringify({ clientContent: { turns: [{ role: "user", parts: [{ text: t }] }], turnComplete: true } })); return; }
-  histAdd("u", t); const r = ROTAS_TXT.find(([re]) => re.test(t));
+  histAdd("u", t);
+  const sd = SAUDACAO.exec(t); if (sd) { const w = sd[1].toLowerCase(); histAdd("n", (/^(oi|ol[aá]|e a[ií])$/.test(w) ? "Oi" : w[0].toUpperCase() + w.slice(1)) + ", JR! Tudo bem? Quer que eu te passe um resumo do dia ou prefere começar por algum assunto: agenda, financeiro, projetos ou notícias de IA?"); return; } // saudação simples: conversa, sem relatório
+  const r = ROTAS_TXT.find(([re]) => re.test(t));
   if (r) { const [sk, args, tt] = r[1](t); return mostrar(sk, args, tt); }
   mostrar(SK("consultar_segundo_cerebro"), { pergunta: t }, "Segundo Cérebro");
 };
@@ -734,9 +806,10 @@ async function runTools(calls) {
       const skill = S.tokPerfil === S.perfil ? PERFIS[S.perfil].skills[fc.name] : null;
       const args = {}; Object.keys(fc.args || {}).forEach((k) => { const v = fc.args[k]; if (v !== undefined && v !== null && v !== "") args[k] = v; });
       if (!skill) resp = { erro: "ferramenta_indisponivel_neste_perfil" };
-      else { histAdd("t", fc.name.indexOf("registrar") >= 0 ? "Registrando…" : fc.name.indexOf("agenda") === 0 ? "Consultando a agenda…" : fc.name === "consultar_financeiro" ? "Consultando o financeiro…" : fc.name === "naya_briefing" ? "Preparando o briefing…" : fc.name === "visao_operacional" ? "Consultando tarefas e prazos…" : fc.name === "cofre_privado" ? "Abrindo o cofre…" : fc.name === "comprovantes" ? "Consultando comprovantes…" : fc.name === "status_agentes" ? "Verificando os agentes…" : "Consultando o Segundo Cérebro…");
+      else { histAdd("t", fc.name.indexOf("registrar") >= 0 ? "Registrando…" : fc.name.indexOf("agenda") === 0 ? "Consultando a agenda…" : fc.name === "consultar_financeiro" ? "Consultando o financeiro…" : fc.name === "whatsapp_caixa" ? "Olhando a caixa do WhatsApp…" : fc.name === "naya_briefing" ? "Preparando o briefing…" : fc.name === "visao_operacional" ? "Consultando tarefas e prazos…" : fc.name === "cofre_privado" ? "Abrindo o cofre…" : fc.name === "comprovantes" ? "Consultando comprovantes…" : fc.name === "status_agentes" ? "Verificando os agentes…" : "Consultando o Segundo Cérebro…");
         try { const r = await runSkill(skill, args, 150000); resp = r.dados || (r.ok ? { resultado: r.fala || "sem dados" } : { erro: r.erro }); } catch (e) { resp = { erro: String(e.message || e) }; }
         if (fc.name === "naya_briefing" && resp && resp.cartoes) renderBrief(resp);
+        else if (fc.name === "whatsapp_caixa" && resp && !resp.erro) { if (resp.cartoes && resp.cartoes.length) renderBrief({ saudacao: "WhatsApp", quando: resp.fonte || "", cartoes: resp.cartoes }); resp = paraModelo(fc.name, resp); }
         else if (resp && resp.cartoes) { renderBrief({ saudacao: TITULOS[fc.name] || "NAYA", quando: resp.fonte || "", cartoes: resp.cartoes });
           resp = paraModelo(fc.name, resp); } }
     }
