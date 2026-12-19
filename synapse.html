@@ -1,5 +1,849 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>NAYA SYNAPSE</title><meta http-equiv="refresh" content="1;url=synapse-beta.html">
-<script>location.replace("synapse-beta.html" + location.hash);</script></head>
-<body style="margin:0;background:#050a14;color:#7f97b8;font:15px system-ui;text-align:center;padding-top:40vh">A NAYA SYNAPSE mudou de endereço.<br><a href="synapse-beta.html" style="color:#4cc2ff">Abrir a NAYA SYNAPSE</a></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050a14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NAYA">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="synapse.webmanifest">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; object-src blob:; frame-src blob:; connect-src 'self' https://jmocdvnidiuqdxckddfr.supabase.co wss://generativelanguage.googleapis.com https://generativelanguage.googleapis.com; media-src blob:; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>NAYA SYNAPSE</title>
+<style>
+:root{--bg:#050a14;--bg2:#0a1424;--line:rgba(76,194,255,.16);--fg:#e6f3ff;--mute:#7f97b8;--acc:#4cc2ff;--acc2:#22e6d6;--bad:#ff7a8a;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:radial-gradient(120% 90% at 50% 35%,#0b1a33 0%,var(--bg) 60%);color:var(--fg);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding-top:var(--safe-t)}
+canvas#core{position:absolute;inset:0;width:100%;height:100%;display:block}
+header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.brand{font-weight:300;letter-spacing:.42em;font-size:15px;color:var(--fg)}.brand b{font-weight:700;color:var(--acc)}
+.syn{font-weight:300;letter-spacing:.32em;font-size:10px;color:var(--acc2);margin-left:8px;vertical-align:2px}
+.tag{font-size:10px;letter-spacing:.14em;color:var(--mute);border:1px solid var(--line);padding:2px 7px;border-radius:99px;margin-left:8px;text-transform:uppercase}
+.right{display:flex;gap:8px;align-items:center}
+.pc{width:8px;height:8px;border-radius:50%;background:#3a4a62;box-shadow:0 0 0 3px rgba(58,74,98,.25)}.pc.on{background:var(--acc2);box-shadow:0 0 10px var(--acc2)}
+.ic{background:none;border:1px solid var(--line);color:var(--mute);width:36px;height:36px;border-radius:50%;font-size:16px;display:grid;place-items:center;cursor:pointer}
+main{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 20px;min-height:0}
+#state{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--acc);opacity:.9;margin-bottom:10px;transition:color .3s}
+#caption{min-height:66px;max-width:640px;width:100%;text-align:center;font-size:17px;line-height:1.45;color:var(--fg);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+#caption .u{color:var(--mute);font-size:14px;display:block;margin-bottom:4px}
+footer{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 20px calc(18px + var(--safe-b))}
+#go{width:76px;height:76px;border-radius:50%;border:1px solid rgba(76,194,255,.5);background:radial-gradient(circle at 50% 40%,rgba(76,194,255,.28),rgba(5,10,20,.85));color:var(--fg);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 28px rgba(76,194,255,.25);transition:transform .15s}
+#go:active{transform:scale(.95)}#go.on{border-color:rgba(255,122,138,.6);background:radial-gradient(circle at 50% 40%,rgba(255,122,138,.25),rgba(5,10,20,.85));box-shadow:0 0 28px rgba(255,122,138,.2)}
+#hint{font-size:12px;color:var(--mute);text-align:center}
+#err{color:var(--bad);font-size:13px;text-align:center;min-height:0}
+/* painel (configurações + detalhes) */
+#panel{position:fixed;z-index:5;left:0;right:0;bottom:0;max-height:78vh;overflow:auto;background:rgba(8,16,30,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 18px calc(18px + var(--safe-b));transform:translateY(105%);transition:transform .28s ease}
+#panel.open{transform:none}
+#panel h3{margin:4px 0 10px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);font-weight:600}
+label{display:block;font-size:12px;color:var(--mute);margin:10px 0 4px}
+select{width:100%;font:inherit;color:var(--fg);background:#0b1628;border:1px solid var(--line);border-radius:10px;padding:10px}
+.row{display:flex;gap:10px}.row>div{flex:1}
+#met{font:12px/1.55 ui-monospace,SFMono-Regular,monospace;color:var(--mute);white-space:pre-wrap;margin-top:6px}
+#hist{font-size:14px;max-height:30vh;overflow:auto;margin-top:6px}#hist div{margin:4px 0}#hist .u{color:var(--mute)}#hist .t{color:var(--mute);font-size:12px}
+#log{font:11px/1.35 ui-monospace,monospace;color:#5d7393;white-space:pre-wrap;max-height:18vh;overflow:auto;margin-top:6px}
+.close{float:right}
+.warn{font-size:12px;color:#ffd58a;border:1px solid rgba(255,213,138,.3);border-radius:10px;padding:8px 10px;margin-top:10px}
+#nopair{position:relative;z-index:2;margin:20px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(8,16,30,.8);text-align:center}
+/* ===== NAYA Daily Briefing: cartões ===== */
+#brief{position:fixed;z-index:4;left:10px;right:10px;top:calc(56px + var(--safe-t));max-height:56vh;display:flex;flex-direction:column;background:rgba(7,14,27,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+#brief .bh{display:flex;align-items:center;gap:8px;padding:10px 12px 8px;border-bottom:1px solid var(--line)}
+#brief .bh b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}#brief .bh span{flex:1;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#brief .bh button{background:none;border:1px solid var(--line);color:var(--mute);width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:14px}
+#bc{overflow:auto;padding:8px 10px 12px;-webkit-overflow-scrolling:touch}
+.cd{border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin:8px 0;background:rgba(12,24,44,.55)}
+.cd h4{margin:0 0 2px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc2);font-weight:600}.cd .sb{font-size:12px;color:var(--mute);margin-bottom:5px}
+.ln{display:flex;gap:8px;align-items:baseline;padding:4px 0;border-top:1px solid rgba(76,194,255,.07);font-size:14px;line-height:1.35}.ln:first-of-type{border-top:0}
+.ln .tx{flex:1;min-width:0;overflow-wrap:anywhere}.ln .tx small{display:block;color:var(--mute);font-size:12px}.ln .vl{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--fg)}
+.ln.bad .tx,.ln.bad .vl{color:var(--bad)}.ln.warn .tx{color:#ffd58a}.ln.ok .tx{color:var(--acc2)}.ln.hi .tx a{color:var(--acc)}
+.ln a{color:var(--fg);text-decoration:underline;text-decoration-color:rgba(76,194,255,.4)}
+.cd .vz{font-size:13px;color:var(--mute);font-style:italic}.nb{font-size:12px;color:#ffd58a;margin:6px 2px}
+.bb{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 2px}.bb button{background:#0b1628;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:9px 4px;font:inherit;font-size:13px;cursor:pointer}.bb button:disabled{opacity:.5}
+@media (min-width:960px){#brief{left:18px;right:auto;width:min(520px,calc(100% - 440px));top:64px;max-height:calc(100vh - 250px)}}
+.hide{display:none!important}
+#faceBan{position:relative;z-index:2;margin:20px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(8,16,30,.85);text-align:center}#faceBan p{margin:8px 0;color:var(--mute);font-size:13px}#faceBan b{color:var(--acc)}
+.btn.fid{border-color:var(--acc);background:linear-gradient(180deg,#0f2a44,#0b1628);font-weight:600;padding:12px}
+#nopair details{margin-top:12px;text-align:left}#nopair summary{color:var(--mute);font-size:13px;cursor:pointer;text-align:center}
+.pk{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.pk small{display:block;color:var(--mute)}
+/* ===== pareamento, aparelhos, cartões copiáveis, modo escrito ===== */
+#nopair p{margin:8px 0;color:var(--mute);font-size:13px}#nopair b{color:var(--acc)}
+.pin{font:600 34px/1.1 ui-monospace,monospace;letter-spacing:.18em;color:var(--fg);margin:10px 0}
+.inp{width:100%;font:inherit;color:var(--fg);background:#0b1628;border:1px solid var(--line);border-radius:10px;padding:10px;text-transform:uppercase;letter-spacing:.12em;text-align:center}
+.btn{background:#0b1628;border:1px solid rgba(76,194,255,.45);color:var(--fg);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px;cursor:pointer}.btn.w{width:100%;margin-top:8px}.btn.bad{border-color:rgba(255,122,138,.5);color:var(--bad)}
+.cp{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;font-size:11px;padding:3px 7px;cursor:pointer;white-space:nowrap}
+.cd .acts{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}.cd .acts button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;font-size:12px;padding:4px 8px;cursor:pointer}
+.dev{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid rgba(76,194,255,.07);font-size:14px}.dev .tx{flex:1;min-width:0}.dev small{display:block;color:var(--mute);font-size:12px}.dev.atual .tx{color:var(--acc2)}
+#txtf{display:flex;gap:6px;width:100%;max-width:560px}#txt{flex:1;font:inherit;color:var(--fg);background:rgba(11,22,40,.85);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cad{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.cad summary{cursor:pointer;color:var(--fg);font-size:14px}.cad input,.cad select{width:100%;box-sizing:border-box}.cadb{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0e2038;color:var(--fg);font-size:14px}.mut{color:var(--mute);font-size:11px;margin-top:6px}
+.bio{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:13px;color:var(--mute)}.bio span{flex:1 1 100%}.bio button{padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:#0e2038;color:var(--fg);font-size:13px}
+#bioPedir{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:11;padding:11px 18px;border-radius:999px;border:1px solid var(--line);background:#0e2a44;color:var(--fg);font-size:15px;box-shadow:0 6px 30px #000a}
+.folha{position:fixed;left:50%;bottom:calc(16px + var(--safe-b));transform:translateX(-50%);width:min(92vw,420px);background:#0b1a2e;border:1px solid var(--line);border-radius:16px;padding:12px;z-index:10;color:var(--fg);box-shadow:0 10px 40px #000a}.folha img{max-width:100%;max-height:40vh;display:block;margin:8px auto;border-radius:8px}.folha .acts{display:flex;gap:8px;margin-top:10px}.folha .acts>*{flex:1;text-align:center;padding:9px;border-radius:10px;border:1px solid var(--line);background:#0e2038;color:var(--fg);font-size:14px;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:calc(120px + var(--safe-b));transform:translateX(-50%);background:#0e2038;border:1px solid var(--line);color:var(--fg);padding:8px 14px;border-radius:99px;font-size:13px;z-index:9}
+/* desktop: núcleo à esquerda, painel fixo à direita */
+@media (min-width:960px){
+  #app{grid-template-columns:1fr 380px;grid-template-rows:auto 1fr auto}
+  header{grid-column:1/3}
+  main,footer{grid-column:1}
+  canvas#core{right:380px;width:calc(100% - 380px)}
+  #panel{position:relative;grid-column:2;grid-row:2/4;transform:none;max-height:none;border-radius:0;border-top:0;border-left:1px solid var(--line);margin:0;background:rgba(8,16,30,.55)}
+  #panelBtn,.close{display:none}
+  #caption{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="core" aria-hidden="true"></canvas>
+  <header>
+    <div><span class="brand">N<b>A</b>YA</span><span class="syn">SYNAPSE</span><span class="tag" id="tag" hidden></span></div>
+    <div class="right"><span class="pc" id="pc" title="PC da JAM"></span><button class="ic" id="panelBtn" aria-label="Ajustes e detalhes">⋯</button></div>
+  </header>
+  <section id="brief" class="hide" aria-label="Briefing"><div class="bh"><b id="bt">Briefing</b><span id="bq"></span><button id="bx" aria-label="Fechar briefing">✕</button></div><div id="bc"></div></section>
+  <main>
+    <div id="nopair" class="hide">
+      <b>Entrar na NAYA</b>
+      <button class="btn w fid" id="faceIn">Entrar com Face ID</button>
+      <div id="faceMsg" style="font-size:13px;margin-top:8px;color:var(--mute)"></div>
+      <details id="outras"><summary>Outras formas (primeira vez em um aparelho)</summary>
+      <div id="pairA"><p>Já usa a NAYA em outro aparelho? Peça aprovação a ele.</p><button class="btn w" id="pedir">Pedir aprovação</button>
+        <div id="pedido" class="hide"><div class="pin" id="pcode">— — —</div><p id="pst">No aparelho pareado: ⋯ → Aparelhos → Aprovar novo aparelho, e digite este código.</p></div></div>
+      <div id="pairB"><p>Ou digite o código de 8 caracteres gerado no PC.</p><input class="inp" id="code" maxlength="9" autocomplete="one-time-code" placeholder="XXXX-XXXX"><button class="btn w" id="pairBtn">Parear com código do PC</button></div>
+      </details>
+      <div id="pairErr" style="color:var(--bad);font-size:13px;margin-top:8px"></div>
+    </div>
+    <div id="faceBan" class="hide"><b>Ative a entrada por Face ID</b><p>Assim a NAYA não depende mais de pareamento: se este ícone perder o acesso, um toque no Face ID devolve, sem a Mini e sem o PC.</p><button class="btn w fid" id="faceAtv">Ativar Face ID</button><button class="btn w" id="faceDepois">Agora não</button></div>
+    <div id="state">Em repouso</div>
+    <div id="caption"></div>
+  </main>
+  <footer>
+    <button id="go" aria-label="Conversar">Falar</button>
+    <form id="txtf" autocomplete="off"><input id="txt" placeholder="Escrever para a NAYA…" enterkeyhint="send"><button class="btn" type="submit">Enviar</button></form>
+    <div id="err"></div>
+    <div id="hint">Toque para conversar · toque de novo para encerrar</div>
+  </footer>
+  <aside id="panel">
+    <button class="ic close" id="closeBtn" aria-label="Fechar">✕</button>
+    <h3>Ajustes</h3>
+    <div class="row">
+      <div><label>Voz</label><select id="voz"></select></div>
+      <div><label>Modelo</label><select id="mod"></select></div>
+    </div>
+    <label>Áudio</label>
+    <select id="modo"><option value="alto">Alto-falante (ela não se ouve)</option><option value="fone">Com fone (pode interromper falando)</option></select>
+    <div id="perfilBox" hidden><label>Perfil</label><select id="perfil"><option value="real">Produção (Segundo Cérebro real e agenda)</option><option value="ficticio">Teste fictício (gratuito)</option></select></div>
+    <div class="warn" id="aviso">Perfil fictício: o plano gratuito do Google pode usar o áudio para melhorar produtos. Não fale nada real.</div>
+    <h3 style="margin-top:18px">Briefing escrito (sem voz, sem custo de voz)</h3><div class="bb"><button data-r="manha">Bom dia</button><button data-r="tarde">Boa tarde</button><button data-r="noite">Boa noite</button><button data-r="radar">Radar IA</button></div>
+    <h3 style="margin-top:18px">Gestão (escrito)</h3><div class="bb" data-g="ops"><button data-v="hoje">Hoje</button><button data-v="semana">Semana</button><button data-v="atrasados">Atrasados</button><button data-v="pendencias">Pendências</button></div>
+    <h3 style="margin-top:18px">Privado (cofre)</h3><div class="bb" data-g="priv"><button data-a="resumo">Resumo</button><button data-a="arvore">Árvore</button><button data-a="saude">Saúde</button><button data-a="pessoa">Titular</button></div>
+    <div class="bio hide" id="bioBox"><span id="bioTxt">Face ID do Privado</span><button id="bioAtivar" class="hide">Ativar Face ID</button><button id="bioAbrir" class="hide">Desbloquear</button><button id="bioFechar" class="hide">Bloquear</button></div>
+    <details class="cad"><summary>Cadastrar no cofre</summary>
+      <div class="row"><div><label>O que</label><select id="cadA"><option value="pessoa">Pessoa e documentos</option><option value="saude">Registro de saúde</option></select></div></div>
+      <div id="cadP">
+        <label>Nome completo</label><input id="c_nome" autocomplete="off">
+        <div class="row"><div><label>Parentesco</label><select id="c_parentesco"><option value="titular">titular</option><option value="conjuge">cônjuge</option><option value="filho">filho</option><option value="filha">filha</option><option value="pai">pai</option><option value="mae">mãe</option><option value="irmao">irmão</option><option value="irma">irmã</option><option value="avo">avô</option><option value="avoa">avó</option><option value="neto">neto</option><option value="neta">neta</option><option value="sogro">sogro</option><option value="sogra">sogra</option><option value="outro" selected>outro</option></select></div><div><label>Nascimento</label><input id="c_nascimento" type="date"></div></div>
+        <div class="row"><div><label>CPF</label><input id="c_cpf" inputmode="numeric" autocomplete="off"></div><div><label>Cartão SUS</label><input id="c_sus" inputmode="numeric" autocomplete="off"></div></div>
+        <div class="row"><div><label>RG</label><input id="c_rg_numero" autocomplete="off"></div><div><label>Órgão / UF</label><input id="c_rg_orgao" placeholder="SSP" autocomplete="off"></div><div><label>&nbsp;</label><input id="c_rg_uf" placeholder="SP" maxlength="2" autocomplete="off"></div></div>
+        <div class="row"><div><label>CNH</label><input id="c_cnh_numero" autocomplete="off"></div><div><label>Validade CNH</label><input id="c_cnh_validade" type="date"></div></div>
+        <div class="row"><div><label>Pix (tipo)</label><select id="c_pix_tipo"><option value="cpf">CPF</option><option value="email">e-mail</option><option value="telefone">telefone</option><option value="aleatoria">aleatória</option></select></div><div><label>Chave Pix</label><input id="c_pix_chave" autocomplete="off"></div></div>
+        <div class="row"><div><label>Banco</label><input id="c_banco" autocomplete="off"></div><div><label>Agência</label><input id="c_agencia" autocomplete="off"></div><div><label>Conta</label><input id="c_conta" autocomplete="off"></div></div>
+        <div class="row"><div><label>Mãe (nome no cofre)</label><input id="c_mae" autocomplete="off"></div><div><label>Pai (nome no cofre)</label><input id="c_pai" autocomplete="off"></div><div><label>Cônjuge</label><input id="c_conjuge" autocomplete="off"></div></div>
+      </div>
+      <div id="cadS" class="hide">
+        <div class="row"><div><label>Pessoa</label><input id="s_pessoa" autocomplete="off"></div><div><label>Tipo</label><select id="s_tipo"><option value="exame">exame</option><option value="receita">receita</option><option value="laudo">laudo</option><option value="atestado">atestado</option><option value="vacina">vacina</option><option value="outro">outro</option></select></div></div>
+        <label>Título</label><input id="s_titulo" autocomplete="off">
+        <div class="row"><div><label>Data</label><input id="s_data" type="date"></div><div><label>Validade</label><input id="s_validade" type="date"></div></div>
+        <div class="row"><div><label>Profissional</label><input id="s_profissional" autocomplete="off"></div><div><label>Local</label><input id="s_instituicao" autocomplete="off"></div></div>
+        <label>Observações</label><input id="s_observacoes" autocomplete="off">
+      </div>
+      <button id="cadBtn" class="cadb">Guardar no cofre</button><div class="mut" id="cadMsg">Só o que você preencher é gravado; campos vazios não apagam nada. Cifrado no PC.</div>
+    </details>
+    <details class="cad" id="upBox"><summary>Guardar foto ou PDF no cofre</summary>
+      <div class="row"><div><label>Pessoa (nome no cofre)</label><input id="u_pessoa" autocomplete="off"></div><div><label>Guardar como</label><select id="u_destino"><option value="saude">saúde</option><option value="documento">documento</option></select></div></div>
+      <div class="row"><div><label>Tipo</label><select id="u_tipo"></select></div><div><label>Data</label><input id="u_data" type="date"></div></div>
+      <label>Título (opcional)</label><input id="u_titulo" autocomplete="off">
+      <label>Arquivo</label><input type="file" id="u_arq" accept="image/*,application/pdf" style="color:var(--mute)">
+      <button id="upBtn" class="cadb">Enviar cifrado</button><div class="mut" id="upMsg">Cifrado neste aparelho; só o seu PC abre. O armazenamento temporário apaga ao receber.</div>
+    </details>
+    <h3 style="margin-top:18px">Comprovantes</h3><div class="bb" data-g="comp"><button data-a="resumo">Resumo</button><button data-a="pendentes">Sem comprovante</button><button data-a="buscar">Buscar</button></div>
+    <h3 style="margin-top:18px">Agentes</h3><div class="bb" data-g="ag"><button data-v="status">Status</button><button data-v="catalogo">Catálogo</button><button data-v="fontes">Fontes</button><button data-v="aparelhos">Aparelhos</button></div>
+    <h3 style="margin-top:18px">Entrada por Face ID</h3><div id="pks"><small style="color:var(--mute)">Abra para listar.</small></div>
+    <h3 style="margin-top:18px">Aparelhos</h3><div id="devs"><small style="color:var(--mute)">Abra para listar.</small></div>
+    <div class="row" style="margin-top:8px"><div><input class="inp" id="aprCode" inputmode="numeric" maxlength="7" placeholder="Código do novo aparelho"></div></div>
+    <div class="row"><div><button class="btn w" id="aprOk">Aprovar novo aparelho</button></div><div><button class="btn w bad" id="aprNo">Negar</button></div></div>
+    <div id="aprPend" style="font-size:12px;color:var(--mute);margin-top:6px"></div>
+    <h3 style="margin-top:18px">Conversa</h3><div id="hist"></div>
+    <h3 style="margin-top:18px">Medidas</h3><div id="met">—</div>
+    <h3 style="margin-top:18px">Registro técnico</h3><div id="log"></div>
+  </aside>
+</div>
+<script>
+"use strict";
+const SB = "https://jmocdvnidiuqdxckddfr.supabase.co", API = SB + "/rest/v1/rpc/", KEY = "sb_publishable_qi57G0EJIF8hcEwhlsp9Sg_6rZgYKJg"; // chave PUBLICÁVEL; nenhuma chave do Google existe nesta página
+const LS = "jarvis.device.v1";
+const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const uuid = () => (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random();
+let token = null; try { token = localStorage.getItem(LS); } catch {}
+const ls = { g: (k, d) => { try { return localStorage.getItem(k) || d; } catch { return d; } }, s: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+// Persistência: o token fica no localStorage e numa cópia no IndexedDB; se um se perder, o outro restaura.
+// Cada operação abre, faz e FECHA a conexão, com prazo de 1,5 s: a cópia nunca pode travar a entrada.
+function idbOp(modo, k, v) { return new Promise((ok) => { let feito = false; const fim = (x) => { if (!feito) { feito = true; ok(x); } }; setTimeout(() => fim(null), 1500);
+  try { const r = indexedDB.open("naya", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onerror = r.onblocked = () => fim(null);
+    r.onsuccess = () => { const d = r.result; try { const t = d.transaction("kv", modo); const st = t.objectStore("kv"); const q = modo === "readonly" ? st.get(k) : st.put(v, k);
+      t.oncomplete = () => { d.close(); fim(modo === "readonly" ? (q.result || null) : true); }; t.onerror = t.onabort = () => { d.close(); fim(null); }; } catch { d.close(); fim(null); } };
+  } catch { fim(null); } }); }
+const idbGet = (k) => idbOp("readonly", k), idbSet = (k, v) => idbOp("readwrite", k, v);
+if (token) idbSet(LS, token); else idbGet(LS).then((t) => { if (t && /^jjv_/.test(t)) { ls.s(LS, t); location.reload(); } });
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {}
+const INST = (() => { let v = ls.g("naya.instalacao", ""); if (!/^[0-9a-f-]{36}$/.test(v)) { v = crypto.randomUUID ? crypto.randomUUID() : ""; if (v) ls.s("naya.instalacao", v); } return v; })();
+const PK_K = "naya.passkey.ativa";
+// Atualização transparente: ao voltar ao app (e a cada 30 min), confere a versão publicada e recarrega sozinho — nunca no meio de uma conversa.
+const VERSAO = "d06121c7a088";
+async function checarVersao() {
+  if (document.hidden || (typeof S !== "undefined" && S)) return;
+  try { const v = await (await fetch("synapse-versao.json?t=" + Date.now(), { cache: "no-store" })).json();
+    if (v && v.versao && v.versao !== VERSAO && sessionStorage.getItem("naya.atualizando") !== v.versao) { sessionStorage.setItem("naya.atualizando", v.versao); location.replace(location.pathname + "?v=" + v.versao + location.hash); }
+  } catch {}
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checarVersao(); });
+setInterval(checarVersao, 30 * 60 * 1000); setTimeout(checarVersao, 5000);
+const MODELS = ["gemini-4-live", "gemini-live-1", "gemini-3.1-flash-live-preview"];
+const VOICES = ["Zephyr", "Kore", "Aoede", "Leda", "Puck", "Charon", "Fenrir", "Orus"];
+const WS_URL = "wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=";
+const TZ = "America/Sao_Paulo";
+
+/* ================= contexto de data e hora ================= */
+function agora() {
+  const d = new Date();
+  const longo = d.toLocaleString("pt-BR", { timeZone: TZ, weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  const iso = (x) => { const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(x).map((q) => [q.type, q.value])); return p.year + "-" + p.month + "-" + p.day + "T" + p.hour + ":" + p.minute; };
+  const dias = []; for (let i = 0; i < 10; i++) { const x = new Date(d.getTime() + i * 864e5); dias.push((i === 0 ? "hoje" : i === 1 ? "amanhã" : x.toLocaleDateString("pt-BR", { timeZone: TZ, weekday: "long" })) + " = " + iso(x).slice(0, 10)); }
+  return { longo, iso: iso(d), dias: dias.join("; ") };
+}
+
+/* ================= perfis: ferramentas e persona ================= */
+const S_ = (d) => ({ type: "STRING", description: d });
+const SC_TOOLS = [
+  { name: "consultar_segundo_cerebro", description: "Busca no Segundo Cérebro da JAM e devolve trechos com fonte. Passe a pergunta quase como foi dita, sem resumir: mantenha nomes, assunto e palavras de tempo como 'último', 'recente', 'guardei', 'hoje'. Para perguntas gerais ('o que você sabe', 'visão geral') passe 'visão geral'. Se não achar, tente UMA vez com sinônimos antes de dizer que não encontrou.", parameters: { type: "OBJECT", properties: { pergunta: S_("A pergunta como foi dita (ex.: 'o que guardei por último sobre a Orquídea') ou 'visão geral'") }, required: ["pergunta"] } },
+  { name: "registrar_no_segundo_cerebro", description: "Guarda uma informação no Segundo Cérebro (passa pelo Publicador Central). Use quando pedirem para anotar, guardar ou registrar.", parameters: { type: "OBJECT", properties: { texto: S_("O que guardar, fiel ao que foi dito, em frases claras"), cliente: S_("Nome do cliente, se foi dito") }, required: ["texto"] } },
+  { name: "hora_agora", description: "Data e hora atuais em São Paulo.", parameters: { type: "OBJECT", properties: {} } },
+];
+const FIN_TOOL = { name: "consultar_financeiro", description: "Consulta (somente leitura) ao Financeiro do JAM Command Center, com dois espaços separados: jam (empresa) e familia (pessoal do JR). resumo = saldo, previsão do mês, receitas e despesas; vencimentos = contas e faturas a pagar (atrasadas e próximos 30 dias); recebimentos = recebido no mês e a receber; despesas = gastos do mês por categoria; apis = assinaturas, APIs, créditos e consumo.", parameters: { type: "OBJECT", properties: { consulta: { type: "STRING", enum: ["resumo", "vencimentos", "recebimentos", "despesas", "apis"], description: "O que consultar" }, mes: S_("AAAA-MM, só se pedirem um mês diferente do atual"), espaco: { type: "STRING", enum: ["jam", "familia"], description: "jam = empresa (padrão); familia = finanças pessoais/da casa do JR" } }, required: ["consulta"] } };
+const BRIEF_TOOL = { name: "naya_briefing", description: "NAYA Daily Briefing (somente leitura): monta o resumo do dia do JR com agenda, contas a vencer e atrasadas (JAM e Família separadas), recebimentos, prioridades e pendências do Segundo Cérebro, previsão do tempo e radar de notícias de IA com fontes. Os cartões aparecem na tela. rotina: manha (Bom dia), tarde (Boa tarde), noite (Boa noite) ou radar (só as notícias de IA).", parameters: { type: "OBJECT", properties: { rotina: { type: "STRING", enum: ["manha", "tarde", "noite", "radar"], description: "manha para 'Bom dia'; tarde para 'Boa tarde'; noite para 'Boa noite'; radar para pedir só as notícias de IA" } }, required: ["rotina"] } };
+const OPS_TOOL = { name: "visao_operacional", description: "Tarefas, projetos, prazos, responsáveis e pendências da JAM, juntando Creator Pro, JAM Inbox, JAM CORP, Google Agenda e Segundo Cérebro (somente leitura; cada item diz a fonte). visao: hoje, semana, atrasados, pendencias, responsavel (com filtro = nome), projeto (com filtro = projeto ou cliente), fontes.", parameters: { type: "OBJECT", properties: { visao: { type: "STRING", enum: ["hoje", "semana", "atrasados", "pendencias", "responsavel", "projeto", "fontes"] }, filtro: S_("Nome da pessoa, projeto ou cliente, quando a visão pedir") }, required: ["visao"] } };
+const PRIV_TOOL = { name: "cofre_privado", description: "NAYA PRIVATE: cofre pessoal da família do JR (cadastro, árvore genealógica, CPF, RG, cartão SUS, CNH, dados bancários compartilháveis, Pix, exames, receitas, laudos, atestados). Os dados aparecem SÓ na tela; você recebe apenas um resumo sem números. acao: resumo, pessoa, documento (com tipo: cpf, rg, sus, cnh, pix, conta), arvore, saude (tipo opcional: exame, receita, laudo, atestado, vacina), buscar (texto).", parameters: { type: "OBJECT", properties: { acao: { type: "STRING", enum: ["resumo", "pessoa", "documento", "arvore", "saude", "buscar"] }, pessoa: S_("Nome, apelido ou parentesco (ex.: Lia, titular, mãe)"), tipo: S_("Tipo de documento ou de registro de saúde"), texto: S_("O que procurar") }, required: ["acao"] } };
+const COMP_TOOL = { name: "comprovantes", description: "Central de Comprovantes (somente leitura): comprovantes anexados aos lançamentos do Financeiro, JAM e Família separados. acao: resumo, pendentes (pagos sem comprovante), buscar (texto), sugerir (valor em centavos e data, para achar o lançamento de um comprovante).", parameters: { type: "OBJECT", properties: { acao: { type: "STRING", enum: ["resumo", "pendentes", "buscar", "sugerir"] }, espaco: { type: "STRING", enum: ["jam", "familia"] }, mes: S_("AAAA-MM"), texto: S_("Busca"), valor: { type: "INTEGER", description: "Valor em centavos" }, data: S_("AAAA-MM-DD") }, required: ["acao"] } };
+const AG_TOOL = { name: "status_agentes", description: "Agentes, workers, motores e ferramentas da JAM: quem está rodando, parado ou com problema, e as execuções da NAYA nas últimas 24 h (somente leitura). visao: status, catalogo, execucoes.", parameters: { type: "OBJECT", properties: { visao: { type: "STRING", enum: ["status", "catalogo", "execucoes"] } } } };
+const DT = S_("Data e hora LOCAL de São Paulo no formato AAAA-MM-DDTHH:MM. Nunca texto como 'amanhã'.");
+const AGENDA_TOOLS = [
+  { name: "agenda_consultar", description: "Lista os compromissos REAIS da Google Agenda entre dois horários.", parameters: { type: "OBJECT", properties: { inicio: DT, fim: DT }, required: ["inicio", "fim"] } },
+  { name: "agenda_disponibilidade", description: "Horários LIVRES reais entre dois horários. 'à tarde' = 12:00–18:00.", parameters: { type: "OBJECT", properties: { inicio: DT, fim: DT, duracao_min: { type: "INTEGER", description: "Duração em minutos (padrão 30)" } }, required: ["inicio", "fim"] } },
+  { name: "agenda_criar", description: "Cria evento em DUAS FASES. Fase 1: confirmado=false devolve só a PRÉVIA, nada é gravado. Fase 2: só após o 'sim' do usuário, os MESMOS campos com confirmado=true. Sem convidados.", parameters: { type: "OBJECT", properties: { titulo: S_("Título curto"), inicio: DT, duracao_min: { type: "INTEGER", description: "Minutos (padrão 60)" }, agenda: S_("Nome falado da agenda, se dito"), local: S_("Local"), descricao: S_("Descrição"), confirmado: { type: "BOOLEAN", description: "true SOMENTE após o usuário confirmar a prévia" } }, required: ["titulo", "inicio"] } },
+  { name: "agenda_alterar", description: "ALTERA um compromisso existente em DUAS FASES. Fase 1 localiza e devolve PRÉVIA (ou opções). Fase 2: só após o 'sim', com evento_ref e as MESMAS mudanças e confirmado=true.", parameters: { type: "OBJECT", properties: { titulo_atual: S_("Palavras do título a achar"), dia: S_("AAAA-MM-DD, se souber"), hora: S_("HH:MM atual, para desempatar"), evento_ref: S_("Código devolvido pela prévia"), novo_titulo: S_("Novo título"), novo_inicio: DT, nova_duracao_min: { type: "INTEGER", description: "Nova duração" }, novo_local: S_("Novo local"), confirmado: { type: "BOOLEAN", description: "true SOMENTE após o 'sim' do usuário" } } } },
+];
+const PERFIS = {
+  ficticio: { tag: "Teste fictício", skills: { consultar_segundo_cerebro: "ficticio_consultar", registrar_no_segundo_cerebro: "ficticio_registrar", consultar_financeiro: "ficticio_financeiro", naya_briefing: "ficticio_briefing", visao_operacional: "ficticio_operacional", cofre_privado: "ficticio_privado", comprovantes: "ficticio_comprovantes", status_agentes: "agentes_status" }, tools: SC_TOOLS.concat([FIN_TOOL, BRIEF_TOOL, OPS_TOOL, PRIV_TOOL, COMP_TOOL, AG_TOOL]), base: "Esta é uma versão de TESTE com base de conhecimento FICTÍCIA (clientes como a Orquídea Estúdio). Não fale de dados reais." },
+  real: { tag: "Produção", skills: { consultar_segundo_cerebro: "segundo_cerebro_consultar", registrar_no_segundo_cerebro: "segundo_cerebro_registrar", agenda_consultar: "agenda_consultar", agenda_disponibilidade: "agenda_disponibilidade", agenda_criar: "agenda_criar", agenda_alterar: "agenda_alterar", consultar_financeiro: "financeiro_consultar", naya_briefing: "briefing_dia", visao_operacional: "operacional_visao", cofre_privado: "privado_consultar", comprovantes: "comprovantes_consultar", status_agentes: "agentes_status" }, tools: SC_TOOLS.concat([FIN_TOOL, BRIEF_TOOL, OPS_TOOL, PRIV_TOOL, COMP_TOOL, AG_TOOL], AGENDA_TOOLS),
+    base: "Agenda: use SEMPRE as ferramentas agenda_* (dados reais). Converta 'amanhã', 'sexta', 'às 15' em AAAA-MM-DDTHH:MM com a tabela de dias. Para CRIAR ou ALTERAR: chame primeiro com confirmado=false, leia a prévia em voz alta e peça confirmação; SÓ depois de um 'sim' nesta conversa chame de novo com confirmado=true e os mesmos campos. Só diga que criou ou alterou se o resultado trouxer criado=true ou alterado=true. Não convide pessoas." },
+};
+function persona(p) {
+  const a = agora();
+  return "Você é a NAYA (NAYA Synapse), assistente de voz da JAM Produtora, falando com o JR, em português do Brasil. Fale como uma pessoa: natural, calorosa e direta, em frases curtas. Cumprimente UMA única vez no início, com poucas palavras. Depois disso não cumprimente, não se apresente de novo e não encerre com frases como 'posso ajudar em mais algo'. Responda só o que foi perguntado. Nunca fale códigos ou IDs (como NAYA-…, CLI-…, PROJ-…), caminhos ou ressalvas desnecessárias; se a fonte ajudar, diga só o tipo ('um registro de ontem', 'a ficha do cliente'). " +
+    "Agora: " + a.longo + " (" + a.iso + ", horário de São Paulo). Dias: " + a.dias + ". Para data e hora, use isso ou a ferramenta hora_agora. " +
+    "Segundo Cérebro: para perguntas sobre clientes, projetos, decisões, aprendizados, referências ou o que foi guardado, use consultar_segundo_cerebro e responda SÓ com o que ela devolver; 'relato' não é fato confirmado. Para perguntas amplas ('o que você sabe', 'resumo', 'visão geral') consulte com 'visão geral' e resuma por seção em poucas frases, oferecendo detalhar. Se não achar, tente uma vez com outras palavras; depois diga que não encontrou, sem inventar. " +
+    "Para anotar, guardar ou registrar: use registrar_no_segundo_cerebro na hora, com o texto fiel ao que foi dito; se o resultado pedir o cliente, pergunte qual e registre de novo; confirme em uma frase curta. " +
+    "Financeiro: para saldo, contas a pagar, vencimentos, recebimentos, despesas, assinaturas ou consumo de APIs use consultar_financeiro e responda só com o que ela devolver. Há dois espaços separados: jam (empresa, o padrão) e familia (pessoal do JR: casa, família, mercado, escola, contas pessoais). Se não ficar claro de qual espaço é, pergunte. Nunca some nem misture os dois; se pedirem os dois, consulte cada um e fale separado. Esta consulta só lê: lançar, pagar ou alterar ainda é feito no Command Center. Fale os valores principais e no máximo três itens, oferecendo detalhar. Nunca registre valores financeiros no Segundo Cérebro. " +
+    "Briefing: quando o JR disser só 'Bom dia', 'Boa tarde' ou 'Boa noite' (ou pedir o briefing, o resumo do dia ou as notícias de IA), chame naya_briefing na hora com a rotina certa (manha, tarde, noite; radar só para notícias de IA). Depois fale o campo 'fala' em tom natural e curto, sem ler códigos nem links, e diga que os detalhes estão nos cartões na tela. Se 'indisponiveis' trouxer algo, diga em uma frase que aquela parte não pôde ser consultada. Notícias vêm no idioma original: traduza com fidelidade e cite a fonte; nunca invente notícia, valor ou compromisso. Ofereça detalhar uma seção só se ele pedir. A saudação inicial da conversa fica no lugar da sua, não cumprimente duas vezes. " +
+    "Gestão: para tarefas, prazos, entregas, o que vence, o que está atrasado, quem é responsável ou como está um projeto, use visao_operacional e diga a fonte só se ajudar. " +
+    "Cofre privado: para documentos, CPF, RG, SUS, Pix, conta, árvore genealógica, exames, receitas, laudos ou atestados da família, use cofre_privado. Você NUNCA recebe os números: diga que estão na tela, prontos para copiar ou compartilhar. Nunca invente nem dite números. " +
+    "Comprovantes: para comprovantes de pagamento ou recebimento, use comprovantes. Agentes: para saber se agentes, workers ou motores estão funcionando, use status_agentes. " +
+    "Quando uma ferramenta mostrar cartões na tela, fale só o essencial em uma ou duas frases. " + PERFIS[p].base;
+}
+
+/* ================= NAYA Daily Briefing: cartões e briefing escrito ================= */
+function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined && txt !== null && txt !== "") e.textContent = txt; return e; }
+function renderBrief(d) {
+  const box = $("bc"); box.textContent = "";
+  $("bt").textContent = d.saudacao ? d.saudacao.replace(/,.*/, "") : "Briefing"; $("bq").textContent = d.quando || "";
+  if (d.fonte && /TESTE/.test(d.fonte)) box.appendChild(el("div", "nb", "Briefing de TESTE: agenda e finanças fictícias."));
+  for (const c of d.cartoes || []) {
+    const card = el("div", "cd"); card.appendChild(el("h4", "", c.titulo)); if (c.sub) card.appendChild(el("div", "sb", c.sub));
+    if (!(c.linhas || []).length) card.appendChild(el("div", "vz", c.vazio || "Nada a mostrar."));
+    for (const l of c.linhas || []) {
+      const ln = el("div", "ln" + (l.k ? " " + l.k : "")); const tx = el("div", "tx");
+      if (l.h && /^https:\/\//.test(l.h)) { const a = el("a", "", l.t); a.href = l.h; a.target = "_blank"; a.rel = "noopener noreferrer"; tx.appendChild(a); } else tx.appendChild(document.createTextNode(l.t));
+      if (l.m) tx.appendChild(el("small", "", l.m)); ln.appendChild(tx); if (l.v) ln.appendChild(el("div", "vl", l.v));
+      if ((l.a || l.cp) && !CANAL_ARQUIVOS) ln.appendChild(el("small", "", "arquivo no PC"));
+      else if (l.a || l.cp) { const b1 = el("button", "cp", "Ver / enviar"); b1.onclick = () => arquivo(l.a ? "privado" : "comprovante", l.a || l.cp, l.t); ln.append(b1); }
+      if (l.lanc && !l.cp && CANAL_ARQUIVOS) { const b = el("button", "cp", "Anexar"); b.onclick = () => anexarComprovante(l); ln.appendChild(b); }
+      else if (l.c || l.v) { const b = el("button", "cp", "Copiar"); b.onclick = () => copiar(l.c || (l.t + ": " + l.v)); ln.appendChild(b); }
+      card.appendChild(ln);
+    }
+    if ((c.linhas || []).length) { const ac = el("div", "acts"); const t = () => c.titulo + (c.sub ? " (" + c.sub + ")" : "") + "\n" + (c.linhas || []).map((l) => "• " + l.t + (l.v ? ": " + l.v : "") + (l.m ? " — " + l.m : "")).join("\n");
+      const b1 = el("button", "", "Copiar cartão"); b1.onclick = () => copiar(t()); const b2 = el("button", "", "Compartilhar"); b2.onclick = () => compartilharTexto(c.titulo, t()); ac.append(b1, b2); card.appendChild(ac); }
+    box.appendChild(card);
+  }
+  for (const i of d.indisponiveis || []) box.appendChild(el("div", "nb", "Indisponível agora: " + i.secao.replace(/_/g, " ") + " (" + i.motivo + ")"));
+  $("brief").classList.remove("hide"); $("brief").scrollTop = 0; box.scrollTop = 0;
+}
+$("bx").onclick = () => $("brief").classList.add("hide");
+document.querySelectorAll(".bb:not([data-g]) button").forEach((b) => { b.onclick = async () => {
+  const skill = PERFIS[$("perfil").value].skills.naya_briefing; const bs = document.querySelectorAll(".bb:not([data-g]) button");
+  if (!token) { $("nopair").classList.remove("hide"); return; }
+  bs.forEach((x) => (x.disabled = true)); const o = b.textContent; b.textContent = "…"; $("panel").classList.remove("open");
+  try { const r = await runSkill(skill, { rotina: b.dataset.r }, 90000); if (r.dados && r.dados.cartoes) renderBrief(r.dados); else $("err").textContent = "Briefing indisponível: " + (r.erro || "sem resposta do PC"); }
+  catch (e) { $("err").textContent = "Briefing indisponível: " + (e.message || e); }
+  bs.forEach((x) => (x.disabled = false)); b.textContent = o;
+}; });
+
+/* ================= fila do PC (mesma rota da NAYA) ================= */
+async function rpc(fn, body, retries = 1) {
+  for (let i = 0; ; i++) { try { const r = await fetch(API + fn, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) }); if (!r.ok) throw new Error("HTTP " + r.status); return await r.json(); } catch (e) { if (i >= retries) throw e; await sleep(600); } }
+}
+const PROTEGIDAS = ["privado_consultar", "privado_registrar", "arquivo_receber", "arquivo_preparar"];
+let BIO = { sessao: null, ate: 0 };
+async function runSkill(skill, args, maxMs = 60000) {
+  if (PROTEGIDAS.includes(skill) && BIO.sessao && BIO.ate > Date.now()) args = { ...(args || {}), sessao: BIO.sessao };
+  const r = await runSkillBase(skill, args, maxMs);
+  if (r.dados && r.dados.bloqueado) { BIO.sessao = null; pedirDesbloqueio(); }
+  return r;
+}
+async function runSkillBase(skill, args, maxMs) {
+  let t = await rpc("jarvis_submit_skill", { p_token: token, p_skill: skill, p_idem: uuid(), p_args: args });
+  const t0 = Date.now();
+  while (t.ok && t.done !== "sim" && Date.now() - t0 < maxMs) { await sleep(400); t = await rpc("jarvis_status", { p_token: token, p_id: t.id }, 2); if (!t.ok) break; }
+  if (!t.ok) return { ok: false, erro: t.error || "falha" };
+  return { ok: true, concluido: t.done === "sim", fala: t.speak, erro: t.error || null, dados: t.result || null };
+}
+async function pcStatus() { if (!token) return; try { const r = await rpc("jarvis_computer_status", { p_token: token }, 0); if (r && r.error === "nao_autorizado") return sessaoPerdida(); $("pc").className = "pc" + (r && r.ok && r.agent_online ? " on" : ""); } catch { $("pc").className = "pc"; } }
+// Token recusado pelo servidor (removido em Aparelhos, por exemplo): volta à tela de entrada, sem travar a página.
+function sessaoPerdida() { token = null; ls.s(LS, ""); try { localStorage.removeItem(LS); } catch {} idbSet(LS, "");
+  $("nopair").classList.remove("hide"); $("go").disabled = true; $("faceBan").classList.add("hide"); $("faceMsg").textContent = "O acesso deste aparelho foi encerrado. Entre com Face ID."; }
+
+/* ================= cartões, arquivos, pareamento, aparelhos, cadastro, modo escrito ================= */
+const PC_PUB = "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAui7WIDc3dP3rP1vA+VuoyK1KpGZngpMRsjn3G41OukVigtnD9uVmbQk8pP59SwcGL7XqLB77r1Cgssp5GebG60gyI+D+IqbLc4zTjT8e8ZCzywyt4Qff0/Q9xw/TLnfM4ue+UbitMTFkyXv95BZZfBwgZhCBnE+34cKy1MJCvtGolwh7t3wujewiy1ZAxBkp0mQTtGga32QvuB2Mv3Z2cDhsHJ78MeZ6npwoLaBDOftyw2TNX0OJFWw6MFtT9+r2fVHNngVQWdInqP3xTexBxll2ytn+BoV4jw87pNRLc47bOES+tNqdfrXhiNJ0V7+aa7f2Mf9uKS5jox53zAEKGhuAS/j3LXZW60eSXPhNHLfAXS9ApXDQQcxFQoFxwLiDNGpBjo1ApbwAY7+SVtnD1r2lKQux6pjQPhuioLMb6Mp2X13TgohalrgXENQ9WcEm2bjp8ahq6AKrkdjfPFIUq/nLbFr5gvMZAfNw19/B0QIm3UiZMGrphzri35kKjdV1AgMBAAE=", FUNC_ARQ = SB + "/functions/v1/naya-arquivos"; // chave PÚBLICA do PC (só ele abre o que o celular envia)
+const CANAL_ARQUIVOS = /^[A-Za-z0-9+/=]{300,}$/.test(PC_PUB);
+const SKX = (n) => ($("perfil").value === "real" ? n : "ficticio_" + n);
+const SK = (nome) => PERFIS[$("perfil").value].skills[nome];
+const REG = () => ($("perfil").value === "real" ? "privado_registrar" : "ficticio_privado_registrar");
+const TITULOS = { visao_operacional: "Gestão", cofre_privado: "Privado", comprovantes: "Comprovantes", status_agentes: "Agentes" };
+// O modelo recebe o mínimo: cofre privado = só a fala (sem números); demais = fala + títulos das linhas, sem valores de cópia.
+function paraModelo(nome, r) {
+  if (r.privado || nome === "cofre_privado") return { fala: r.fala || "Dados exibidos na tela.", dados_na_tela: true };
+  return { fala: r.fala, itens: (r.cartoes || []).slice(0, 6).map((c) => ({ cartao: c.titulo, linhas: (c.linhas || []).slice(0, 8).map((l) => [l.t, l.m, l.v].filter(Boolean).join(" · ")) })) };
+}
+function toast(t) { const d = el("div", "toast", t); document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+async function copiar(t) { try { await navigator.clipboard.writeText(t); toast("Copiado"); } catch { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); toast("Copiado"); } catch { toast("Não foi possível copiar"); } a.remove(); } }
+async function compartilharTexto(titulo, t) { if (navigator.share) { try { await navigator.share({ title: titulo, text: t }); return; } catch (e) { if (e && e.name === "AbortError") return; } } copiar(t); }
+// ---- arquivos: cifrados no aparelho (AES-256-GCM); a chave vai embrulhada (RSA-OAEP) para quem vai abrir ----
+const deB64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+async function chamarArq(acao, corpo, bin) {
+  const r = await fetch(FUNC_ARQ + "?acao=" + acao, { method: "POST", headers: { apikey: KEY, "x-naya-token": token, "content-type": bin ? "application/octet-stream" : "application/json" }, body: bin ? corpo : JSON.stringify(corpo) });
+  const j = await r.json().catch(() => ({ ok: false, error: "HTTP " + r.status })); if (!j.ok) throw new Error(j.error || "falha"); return j;
+}
+const ERROS_ARQ = { arquivo_grande_demais: "arquivo maior que 25 MB.", tipo_nao_permitido: "só fotos (JPG, PNG, HEIC) ou PDF.", pessoa_inexistente: "essa pessoa não está no cofre (cadastre-a antes).",
+  lancamento_nao_encontrado: "lançamento não encontrado.", transferencia_expirada: "o envio expirou; tente de novo.", habilidade_desativada: "ainda não liberado.", cofre_nao_criado: "o cofre ainda não foi criado no PC.", limite_excedido: "muitos envios na última hora." };
+const msgArq = (e) => ERROS_ARQ[e] || e;
+async function enviarArquivo(file, destino, extra) {
+  if (!CANAL_ARQUIVOS) throw new Error("canal de arquivos indisponível");
+  if (file.size > 25 * 1024 * 1024) throw new Error("arquivo_grande_demais");
+  const pub = await crypto.subtle.importKey("spki", deB64(PC_PUB), { name: "RSA-OAEP", hash: "SHA-256" }, false, ["encrypt"]);
+  const k = await crypto.subtle.generateKey({ name: "AES-GCM", length: 256 }, true, ["encrypt"]); const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, k, await file.arrayBuffer());
+  const chave = await crypto.subtle.encrypt({ name: "RSA-OAEP" }, pub, await crypto.subtle.exportKey("raw", k));
+  const t = await chamarArq("enviar", ct, true);
+  const r = await runSkill(SKX("arquivo_receber"), { transferencia: t.id, chave: b64(chave), iv: b64(iv), nome: (file.name || "arquivo").slice(0, 120), destino, ...extra }, 120000);
+  const d = r.dados; if (!d || !d.ok) throw new Error((d && (d.error || d.fala)) || r.erro || "sem resposta do PC"); return d;
+}
+async function baixarArquivo(origem, id) {
+  const kp = await crypto.subtle.generateKey({ name: "RSA-OAEP", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, false, ["encrypt", "decrypt"]);
+  const r = await runSkill(SKX("arquivo_preparar"), { origem, id, chave_publica: b64(await crypto.subtle.exportKey("spki", kp.publicKey)) }, 120000);
+  const d = r.dados; if (!d || !d.ok) throw new Error((d && (d.error || d.fala)) || r.erro || "sem resposta do PC");
+  const l = await chamarArq("link", { id: d.transferencia });
+  const ct = await (await fetch(l.url)).arrayBuffer();
+  const raw = await crypto.subtle.decrypt({ name: "RSA-OAEP" }, kp.privateKey, deB64(d.chave));
+  const k = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: deB64(d.iv) }, k, ct);
+  chamarArq("confirmar", { id: d.transferencia }).catch(() => {}); // o armazenamento temporário apaga na hora
+  return new File([pt], d.nome || "arquivo", { type: d.mime || "application/octet-stream" });
+}
+// O iOS só abre o menu de compartilhar a partir de um toque: o arquivo fica pronto numa folha com os botões.
+function folhaArquivo(f) {
+  const old = $("folha"); if (old) old.remove();
+  const u = URL.createObjectURL(f); const fo = el("div", "folha"); fo.id = "folha"; fo.appendChild(el("b", "", f.name));
+  if (f.type.startsWith("image/")) { const im = el("img"); im.src = u; fo.appendChild(im); }
+  const ac = el("div", "acts");
+  const ab = el("a", "", "Abrir"); ab.href = u; ab.target = "_blank"; ab.rel = "noopener";
+  const sh = el("button", "", "Compartilhar"); sh.onclick = async () => { try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: f.name }); else { const a = el("a"); a.href = u; a.download = f.name; a.click(); } } catch (e) { if (!e || e.name !== "AbortError") toast("Não foi possível compartilhar"); } };
+  const fx = el("button", "", "Fechar"); fx.onclick = () => { fo.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); };
+  ac.append(ab, sh, fx); fo.appendChild(ac); document.body.appendChild(fo);
+}
+async function arquivo(origem, id, nome) {
+  if (!CANAL_ARQUIVOS) return toast("Arquivo no PC");
+  toast("Buscando no PC…");
+  try { folhaArquivo(await baixarArquivo(origem, id)); } catch (e) { toast("Arquivo indisponível: " + msgArq(e.message || String(e))); }
+}
+function anexarComprovante(l) { const f = document.createElement("input"); f.type = "file"; f.accept = "image/*,application/pdf";
+  f.onchange = async () => { const x = f.files[0]; if (!x) return; toast("Enviando cifrado…");
+    try { const d = await enviarArquivo(x, "comprovante", { lanc_id: l.lanc.id, lanc_ws: l.lanc.ws, lanc_tipo: l.lanc.tipo }); toast(d.fala); } catch (e) { toast("Não anexei: " + msgArq(e.message)); } };
+  f.click(); }
+async function mostrar(skill, args, titulo) {
+  if (!token) { $("nopair").classList.remove("hide"); return; }
+  $("panel").classList.remove("open"); $("err").textContent = "";
+  try { const r = await runSkill(skill, args, 90000); const d = r.dados;
+    if (d && d.cartoes) renderBrief({ saudacao: titulo, quando: d.fonte || "", cartoes: d.cartoes }); else $("err").textContent = (d && (d.fala || d.error)) || r.erro || "sem resposta do PC";
+    if (d && d.fala) histAdd("n", d.fala);
+  } catch (e) { $("err").textContent = String(e.message || e); }
+}
+document.querySelectorAll('.bb[data-g] button').forEach((b) => { b.onclick = () => { const g = b.parentElement.dataset.g;
+  if (g === "ops") return mostrar(SK("visao_operacional"), { visao: b.dataset.v }, "Gestão");
+  if (g === "priv") return mostrar(SK("cofre_privado"), b.dataset.a === "pessoa" ? { acao: "pessoa", pessoa: "titular" } : { acao: b.dataset.a }, "Privado");
+  if (g === "comp") return mostrar(SK("comprovantes"), b.dataset.a === "buscar" ? { acao: "buscar", texto: (prompt("Buscar comprovante (descrição):") || "").slice(0, 60) } : { acao: b.dataset.a }, "Comprovantes");
+  if (g === "ag") { if (b.dataset.v === "aparelhos") { $("panel").classList.add("open"); return listarAparelhos(); } if (b.dataset.v === "fontes") return mostrar(SK("visao_operacional"), { visao: "fontes" }, "Fontes"); return mostrar("agentes_status", { visao: b.dataset.v }, "Agentes"); }
+}; });
+const ERROS_CAD = { cpf_invalido: "CPF inválido.", sus_invalido: "o Cartão SUS precisa ter 15 dígitos.", nome_obrigatorio: "informe o nome.", pessoa_inexistente: "essa pessoa não está no cofre (cadastre-a antes).",
+  data_invalida: "data inválida.", mae_inexistente: "a mãe informada não está no cofre.", pai_inexistente: "o pai informado não está no cofre.", conjuge_inexistente: "o cônjuge informado não está no cofre.",
+  cofre_nao_criado: "o cofre ainda não foi criado no PC.", tipo_saude_invalido: "tipo de registro inválido.", pix_tipo_invalido: "tipo de Pix inválido.", habilidade_desativada: "o cadastro ainda não está liberado." };
+const TIPOS_UP = { saude: [["exame", "exame"], ["receita", "receita"], ["laudo", "laudo"], ["atestado", "atestado"], ["vacina", "vacina"], ["outro", "outro"]],
+  documento: [["cpf", "CPF"], ["rg", "RG"], ["sus", "Cartão SUS"], ["cnh", "CNH"], ["passaporte", "passaporte"], ["titulo", "título de eleitor"], ["certidao", "certidão"], ["outro", "outro"]] };
+const tiposUp = () => { const s = $("u_tipo"); s.textContent = ""; for (const [v, t] of TIPOS_UP[$("u_destino").value]) s.add(new Option(t, v)); };
+$("u_destino").onchange = tiposUp; tiposUp(); if (!CANAL_ARQUIVOS) $("upBox").classList.add("hide");
+$("upBtn").onclick = async () => {
+  if (!token) { $("nopair").classList.remove("hide"); return; }
+  const f = $("u_arq").files[0], pessoa = $("u_pessoa").value.trim();
+  if (!f || !pessoa) { $("upMsg").textContent = "Escolha o arquivo e diga de quem é."; return; }
+  $("upBtn").disabled = true; $("upMsg").textContent = "Cifrando e enviando…";
+  try { const extra = { pessoa, tipo: $("u_tipo").value }; if ($("u_data").value) extra.data = $("u_data").value; if ($("u_titulo").value.trim()) extra.titulo = $("u_titulo").value.trim();
+    const d = await enviarArquivo(f, $("u_destino").value, extra); $("upMsg").textContent = d.fala; $("u_arq").value = ""; $("u_titulo").value = "";
+    if (d.cartoes && d.cartoes.length) renderBrief({ saudacao: "Cofre", quando: d.fonte || "", cartoes: d.cartoes });
+  } catch (e) { $("upMsg").textContent = "Não guardei: " + msgArq(e.message || String(e)); }
+  $("upBtn").disabled = false;
+};
+// ---- Face ID do Privado: passkey no aparelho; o PC confere a assinatura e abre uma sessão de 10 min ----
+const b64url = (b) => b64(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const BIO_ID = "naya.bio.id";
+async function bioEstado() {
+  if (!token || $("perfil").value !== "real" || !window.PublicKeyCredential) { $("bioBox").classList.add("hide"); return; }
+  const r = await runSkillBase("privado_biometria", { acao: "estado", ...(BIO.sessao ? { sessao: BIO.sessao } : {}) }, 20000); const d = r.dados;
+  if (!d || !d.ok) { $("bioBox").classList.add("hide"); return; }
+  const aberto = d.sessao && BIO.ate > Date.now();
+  $("bioBox").classList.remove("hide");
+  $("bioTxt").textContent = !d.ativa ? "Proteja o cofre com Face ID: ele passa a pedir desbloqueio (10 min)." : aberto ? "Privado desbloqueado." : "Privado protegido por Face ID.";
+  $("bioAtivar").classList.toggle("hide", !!d.ativa && !aberto); $("bioAtivar").textContent = d.ativa ? "Cadastrar outro aparelho" : "Ativar Face ID";
+  $("bioAbrir").classList.toggle("hide", !d.ativa || aberto); $("bioFechar").classList.toggle("hide", !aberto);
+}
+$("bioAtivar").onclick = async () => {
+  try {
+    const c = await navigator.credentials.create({ publicKey: { rp: { name: "NAYA Synapse", id: location.hostname }, user: { id: crypto.getRandomValues(new Uint8Array(16)), name: "JR", displayName: "JR" },
+      challenge: crypto.getRandomValues(new Uint8Array(32)), pubKeyCredParams: [{ type: "public-key", alg: -7 }], authenticatorSelection: { userVerification: "required", residentKey: "preferred" }, timeout: 60000 } });
+    const spki = c.response.getPublicKey && c.response.getPublicKey(); if (!spki) throw new Error("este aparelho não entrega a chave pública");
+    const r = await runSkillBase("privado_biometria", { acao: "cadastrar", id: b64url(c.rawId), spki: b64(spki), nome: /iPhone|iPad/.test(navigator.userAgent) ? "iPhone" : "computador", ...(BIO.sessao ? { sessao: BIO.sessao } : {}) }, 30000);
+    if (!r.dados || !r.dados.ok) throw new Error((r.dados && (r.dados.error || r.dados.fala)) || r.erro || "falha");
+    localStorage.setItem(BIO_ID, b64url(c.rawId)); toast(r.dados.fala); bioEstado();
+  } catch (e) { toast("Face ID não ativado: " + (e.message || e)); }
+};
+async function desbloquear() {
+  const ts = Date.now(); const ch = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("naya-desbloqueio:" + ts));
+  const id = localStorage.getItem(BIO_ID);
+  const a = await navigator.credentials.get({ publicKey: { challenge: ch, rpId: location.hostname, userVerification: "required", timeout: 60000, allowCredentials: id ? [{ type: "public-key", id: deB64(id.replace(/-/g, "+").replace(/_/g, "/")) }] : [] } });
+  const r = await runSkillBase("privado_biometria", { acao: "desbloquear", assinatura: { id: b64url(a.rawId), ts, cd: b64(a.response.clientDataJSON), ad: b64(a.response.authenticatorData), sig: b64(a.response.signature) } }, 30000);
+  if (!r.dados || !r.dados.ok) throw new Error((r.dados && (r.dados.error || r.dados.fala)) || r.erro || "falha");
+  BIO = { sessao: r.dados.sessao, ate: Date.now() + r.dados.validade_s * 1000 - 5000 }; localStorage.setItem(BIO_ID, b64url(a.rawId));
+  toast("Privado desbloqueado por 10 min"); bioEstado();
+}
+$("bioAbrir").onclick = () => desbloquear().catch((e) => toast("Não desbloqueou: " + (e.message || e)));
+$("bioFechar").onclick = async () => { const s = BIO.sessao; BIO = { sessao: null, ate: 0 }; if (s) await runSkillBase("privado_biometria", { acao: "bloquear", sessao: s }, 15000); bioEstado(); };
+function pedirDesbloqueio() { // o Face ID só abre a partir de um toque: um botão flutuante pede esse toque
+  if ($("bioPedir")) return; const b = el("button", "", "Desbloquear Privado (Face ID)"); b.id = "bioPedir";
+  b.onclick = () => { b.remove(); desbloquear().catch((e) => toast("Não desbloqueou: " + (e.message || e))); };
+  document.body.appendChild(b); setTimeout(() => b.remove(), 30000);
+}
+$("perfil").addEventListener("change", bioEstado); setTimeout(bioEstado, 1500);
+$("cadA").onchange = () => { const p = $("cadA").value === "pessoa"; $("cadP").classList.toggle("hide", !p); $("cadS").classList.toggle("hide", p); };
+$("cadBtn").onclick = async () => {
+  if (!token) { $("nopair").classList.remove("hide"); return; }
+  const acao = $("cadA").value, args = { acao }, pre = acao === "pessoa" ? "c_" : "s_";
+  document.querySelectorAll((acao === "pessoa" ? "#cadP" : "#cadS") + " [id^=" + pre + "]").forEach((x) => { const v = x.value.trim(); if (v) args[x.id.slice(2)] = v; });
+  if (acao === "pessoa" && args.pix_tipo && !args.pix_chave) delete args.pix_tipo;
+  if (acao === "pessoa" && !args.nome) { $("cadMsg").textContent = "Informe o nome."; return; }
+  if (acao === "saude" && (!args.pessoa || !args.tipo)) { $("cadMsg").textContent = "Informe a pessoa e o tipo."; return; }
+  $("cadBtn").disabled = true; $("cadMsg").textContent = "Guardando…";
+  try { const r = await runSkill(REG(), args, 60000); const d = r.dados;
+    if (d && d.ok && d.cartoes) { $("cadMsg").textContent = d.fala; document.querySelectorAll("#cadP input, #cadS input").forEach((x) => (x.value = "")); renderBrief({ saudacao: "Cofre", quando: d.fonte || "", cartoes: d.cartoes }); }
+    else { const c = (d && (d.error || d.fala)) || r.erro || "sem resposta do PC"; $("cadMsg").textContent = "Não guardei: " + (ERROS_CAD[c] || c); }
+  } catch (e) { $("cadMsg").textContent = "Falha: " + (e.message || e); }
+  $("cadBtn").disabled = false;
+};
+
+// ---- pareamento direto pela SYNAPSE (código do PC ou aprovação por aparelho já pareado) ----
+const rotuloAparelho = () => (/iPhone/.test(navigator.userAgent) ? "iPhone" : /iPad/.test(navigator.userAgent) ? "iPad" : /Android/.test(navigator.userAgent) ? "Android" : "Navegador") + " (NAYA Synapse)";
+function pareado(t) { token = t; ls.s(LS, t); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {} idbSet(LS, t).finally(() => location.reload()); }
+
+// ---- entrada por PASSKEY (Face ID): a passkey fica nas Chaves do iCloud e vale em qualquer ícone/navegador deste domínio ----
+const FUNC_ACESSO = SB + "/functions/v1/naya-acesso";
+const ERROS_ACESSO = { passkey_desconhecida: "Esta passkey não está autorizada. Entre uma vez por \"Outras formas\" e ative o Face ID.", assinatura_invalida: "Não consegui confirmar sua identidade.",
+  sem_verificacao_do_usuario: "O Face ID não foi confirmado.", desafio_invalido: "O tempo acabou. Tente de novo.", muitas_tentativas: "Muitas tentativas. Aguarde alguns minutos.", nao_autorizado: "Este aparelho não está autorizado.",
+  limite_de_passkeys: "Limite de 10 passkeys. Remova uma antiga em ⋯ → Entrada por Face ID.", chave_nao_suportada: "Este aparelho criou um tipo de chave não suportado." };
+async function acesso(corpo) { const r = await fetch(FUNC_ACESSO, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(corpo) }); try { return await r.json(); } catch { return { ok: false, error: "HTTP " + r.status }; } }
+const deB64u = (t) => deB64(t.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((t.length + 3) % 4));
+const msgAcesso = (e) => e && e.name === "NotAllowedError" ? "Cancelado ou não confirmado." : (ERROS_ACESSO[e && e.message] || (e && e.message) || String(e));
+async function entrarFaceId() {
+  const d = await acesso({ acao: "desafio", tipo: "entrar" }); if (!d.ok) throw new Error(d.error || "sem conexão");
+  const a = await navigator.credentials.get({ publicKey: { challenge: deB64u(d.desafio), rpId: d.rp_id, userVerification: "required", timeout: 60000 } });
+  const r = await acesso({ acao: "entrar", desafio_id: d.id, id: b64url(a.rawId), cd: b64(a.response.clientDataJSON), ad: b64(a.response.authenticatorData), sig: b64(a.response.signature), rotulo: rotuloAparelho(), instalacao: INST });
+  if (!r.ok || !r.token) throw new Error(r.error || "falha");
+  ls.s(PK_K, "1"); pareado(r.token);
+}
+async function ativarFaceId() {
+  const d = await acesso({ acao: "desafio", tipo: "cadastrar" }); if (!d.ok) throw new Error(d.error || "sem conexão");
+  const c = await navigator.credentials.create({ publicKey: { rp: { name: "NAYA Synapse", id: d.rp_id }, user: { id: new TextEncoder().encode("jr-naya-entrada"), name: "JR · NAYA", displayName: "JR · NAYA" },
+    challenge: deB64u(d.desafio), pubKeyCredParams: [{ type: "public-key", alg: -7 }], authenticatorSelection: { residentKey: "required", requireResidentKey: true, userVerification: "required" }, timeout: 60000 } });
+  const spki = c.response.getPublicKey && c.response.getPublicKey(); if (!spki) throw new Error("este aparelho não entrega a chave pública");
+  const r = await acesso({ acao: "cadastrar", token, desafio_id: d.id, id: b64url(c.rawId), spki: b64(spki), cd: b64(c.response.clientDataJSON), nome: rotuloAparelho().replace(" (NAYA Synapse)", "") + " · " + new Date().toLocaleDateString("pt-BR") });
+  if (!r.ok) throw new Error(r.error || "falha");
+  ls.s(PK_K, "1");
+}
+$("faceIn").onclick = async () => { const b = $("faceIn"); b.disabled = true; $("faceMsg").textContent = "Aguardando o Face ID…";
+  try { await entrarFaceId(); $("faceMsg").textContent = "Pronto. Entrando…"; } catch (e) { $("faceMsg").textContent = msgAcesso(e); b.disabled = false; } };
+$("faceAtv").onclick = async () => { const b = $("faceAtv"); b.disabled = true;
+  try { await ativarFaceId(); $("faceBan").classList.add("hide"); toast("Face ID ativado para entrar na NAYA"); } catch (e) { toast("Não ativado: " + msgAcesso(e)); } b.disabled = false; };
+$("faceDepois").onclick = () => { ls.s("naya.passkey.depois", String(Date.now())); $("faceBan").classList.add("hide"); };
+if (token && !ls.g(PK_K, "") && Date.now() - Number(ls.g("naya.passkey.depois", "0")) > 3 * 86400000) setTimeout(() => $("faceBan").classList.remove("hide"), 1200);
+async function listarPasskeys() {
+  if (!token) return; const box = $("pks"); box.textContent = "Carregando…";
+  const r = await rpc("jarvis_passkeys_lista", { p_token: token }, 0).catch(() => ({ ok: false, error: "sem conexão" }));
+  box.textContent = ""; if (!r.ok) { box.textContent = "Indisponível: " + r.error; return; }
+  box.appendChild(el("small", "", r.passkeys.length ? "Qualquer ícone ou navegador entra com um toque no Face ID." : "Ainda não ativada."));
+  for (const k of r.passkeys) { const row = el("div", "pk"); const tx = el("div", "", k.nome); tx.appendChild(el("small", "", "criada " + new Date(k.criada).toLocaleDateString("pt-BR") + " · último uso " + (k.ultimo_uso ? new Date(k.ultimo_uso).toLocaleString("pt-BR") : "nunca"))); row.appendChild(tx);
+    const rv = el("button", "cp", "Remover"); rv.onclick = async () => { if (!confirm("Remover esta passkey? Os aparelhos já conectados continuam; ela só deixa de servir para entrar.")) return; const x = await rpc("jarvis_passkey_revogar", { p_token: token, p_id: k.id }); toast(x.ok ? "Passkey removida" : x.error); listarPasskeys(); };
+    row.appendChild(rv); box.appendChild(row); }
+  const at = el("button", "btn w", r.passkeys.length ? "Ativar Face ID neste aparelho também" : "Ativar Face ID"); at.onclick = async () => { try { await ativarFaceId(); toast("Face ID ativado"); listarPasskeys(); } catch (e) { toast("Não ativado: " + msgAcesso(e)); } }; box.appendChild(at);
+}
+$("pairBtn").onclick = async () => { const code = $("code").value.trim(); if (!code) return; $("pairErr").textContent = "";
+  try { const r = await rpc("jarvis_pair_redeem", { p_code: code, p_label: rotuloAparelho() }); if (r.ok && r.token) pareado(r.token); else $("pairErr").textContent = r.speak || "Não foi possível parear."; } catch { $("pairErr").textContent = "Sem conexão com o servidor."; } };
+$("pedir").onclick = async () => { $("pairErr").textContent = ""; $("pedir").disabled = true;
+  try { const r = await rpc("jarvis_pair_request", { p_label: rotuloAparelho(), p_agent: navigator.userAgent.slice(0, 110) });
+    if (!r.ok) { $("pairErr").textContent = r.speak || r.error; $("pedir").disabled = false; return; }
+    $("pcode").textContent = r.code; $("pedido").classList.remove("hide"); const fim = Date.now() + r.expires_in_s * 1000;
+    while (Date.now() < fim) { await sleep(2500); const q = await rpc("jarvis_pair_poll", { p_request_id: r.request_id, p_secret: r.secret }, 2);
+      if (q.status === "entregue" && q.token) return pareado(q.token);
+      if (q.status === "negado") { $("pst").textContent = "Pedido negado no outro aparelho."; break; }
+      if (q.status === "expirado" || q.error) { $("pst").textContent = "Pedido expirado. Peça de novo."; break; }
+      $("pst").textContent = "Aguardando aprovação… (" + Math.ceil((fim - Date.now()) / 1000) + " s)"; }
+  } catch { $("pairErr").textContent = "Sem conexão com o servidor."; } $("pedir").disabled = false; };
+
+// ---- aparelhos: listar, renomear, revogar (com confirmação) e aprovar novos ----
+async function listarAparelhos() {
+  if (!token) return; const box = $("devs"); box.textContent = "Carregando…";
+  const [r, pend] = await Promise.all([rpc("jarvis_devices_list", { p_token: token }), rpc("jarvis_pair_pending", { p_token: token })]);
+  box.textContent = ""; if (!r.ok) { box.textContent = "Indisponível: " + r.error; return; }
+  for (const d of r.aparelhos) { const row = el("div", "dev" + (d.atual ? " atual" : "")); const tx = el("div", "tx", d.rotulo + (d.atual ? " · este aparelho" : ""));
+    tx.appendChild(el("small", "", (d.tipo === "agent" ? "PC (agente)" : "celular/navegador") + " · último uso " + (d.ultimo_uso ? new Date(d.ultimo_uso).toLocaleString("pt-BR") : "nunca") + (d.parado_30d ? " · parado há +30 dias" : "")));
+    row.appendChild(tx);
+    if (d.tipo === "phone") { const rn = el("button", "cp", "Renomear"); rn.onclick = async () => { const n = prompt("Novo nome do aparelho:", d.rotulo); if (!n) return; const x = await rpc("jarvis_device_rename", { p_token: token, p_device: d.id, p_label: n }); toast(x.ok ? "Renomeado" : x.error); listarAparelhos(); };
+      const rv = el("button", "cp", "Remover"); rv.onclick = async () => { const pv = await rpc("jarvis_device_revoke", { p_token: token, p_device: d.id, p_confirmado: false });
+        if (!pv.ok) return toast(pv.error); if (!confirm("Remover o acesso de \"" + pv.rotulo + "\"?" + (pv.atual ? " É ESTE aparelho: ele sairá da NAYA." : "") + " Para voltar, será preciso parear de novo.")) return;
+        const x = await rpc("jarvis_device_revoke", { p_token: token, p_device: d.id, p_confirmado: true }); toast(x.ok ? "Acesso removido" : x.error); if (x.era_este) { ls.s(LS, ""); localStorage.removeItem(LS); idbSet(LS, "").finally(() => location.reload()); } else listarAparelhos(); };
+      row.append(rn, rv); }
+    box.appendChild(row); }
+  $("aprPend").textContent = pend.ok && pend.pedidos.length ? "Pedidos aguardando: " + pend.pedidos.map((p) => p.rotulo + " (" + p.expira_em_s + " s)").join(", ") : "Nenhum pedido de pareamento aguardando.";
+}
+async function decidir(dec) { const c = $("aprCode").value.trim(); if (!c) return toast("Digite o código que aparece no novo aparelho");
+  if (dec === "aprovar" && !confirm("Aprovar o acesso deste novo aparelho à NAYA?")) return;
+  const r = await rpc("jarvis_pair_approve", { p_token: token, p_code: c, p_decisao: dec }); toast(r.ok ? (dec === "aprovar" ? "Aprovado: " + r.rotulo : "Pedido negado") : (r.speak || r.error)); $("aprCode").value = ""; listarAparelhos(); }
+$("aprOk").onclick = () => decidir("aprovar"); $("aprNo").onclick = () => decidir("negar");
+$("panelBtn").addEventListener("click", () => { if (token) { listarAparelhos(); listarPasskeys(); } });
+if (token && matchMedia("(min-width:960px)").matches) setTimeout(listarAparelhos, 600);
+
+// ---- modo escrito: com conversa aberta, vai para a NAYA; sem conversa, atalhos sem custo de voz ----
+const ROTAS_TXT = [
+  [/bom dia|briefing|resumo do dia/i, () => [SK("naya_briefing"), { rotina: "manha" }, "Bom dia"]],
+  [/boa tarde/i, () => [SK("naya_briefing"), { rotina: "tarde" }, "Boa tarde"]], [/boa noite/i, () => [SK("naya_briefing"), { rotina: "noite" }, "Boa noite"]],
+  [/atrasad/i, () => [SK("visao_operacional"), { visao: "atrasados" }, "Gestão"]], [/semana/i, () => [SK("visao_operacional"), { visao: "semana" }, "Gestão"]],
+  [/pend[eê]nc/i, () => [SK("visao_operacional"), { visao: "pendencias" }, "Gestão"]], [/hoje|prazo|tarefa|venc/i, () => [SK("visao_operacional"), { visao: "hoje" }, "Gestão"]],
+  [/comprovante/i, (t) => [SK("comprovantes"), /sem|falt|pend/i.test(t) ? { acao: "pendentes" } : { acao: "resumo" }, "Comprovantes"]],
+  [/[aá]rvore|genealog/i, () => [SK("cofre_privado"), { acao: "arvore" }, "Privado"]],
+  [/exame|receita|laudo|atestado|vacina|sa[uú]de/i, (t) => [SK("cofre_privado"), { acao: "saude", tipo: (t.match(/exame|receita|laudo|atestado|vacina/i) || [])[0] }, "Privado"]],
+  [/\b(cpf|rg|sus|cnh|pix|conta)\b/i, (t) => { const tipo = t.match(/\b(cpf|rg|sus|cnh|pix|conta)\b/i)[1].toLowerCase(); const m = t.match(/d[aoe]s?\s+([A-ZÁÉÍÓÚ][\wáéíóúãõç]+)/); return [SK("cofre_privado"), { acao: "documento", tipo, pessoa: m ? m[1] : "titular" }, "Privado"]; }],
+  [/agente|worker|motor/i, () => ["agentes_status", { visao: "status" }, "Agentes"]],
+];
+$("txtf").onsubmit = (e) => { e.preventDefault(); const t = $("txt").value.trim(); if (!t) return; $("txt").value = "";
+  if (S && S.ws && S.ws.readyState === 1) { histAdd("u", t); S.ws.send(JSON.stringify({ clientContent: { turns: [{ role: "user", parts: [{ text: t }] }], turnComplete: true } })); return; }
+  histAdd("u", t); const r = ROTAS_TXT.find(([re]) => re.test(t));
+  if (r) { const [sk, args, tt] = r[1](t); return mostrar(sk, args, tt); }
+  mostrar(SK("consultar_segundo_cerebro"), { pergunta: t }, "Segundo Cérebro");
+};
+
+/* ================= UI ================= */
+VOICES.forEach((v) => $("voz").add(new Option(v, v))); MODELS.forEach((m) => $("mod").add(new Option(m, m)));
+$("voz").value = ls.g("gem.voz", "Zephyr"); $("mod").value = ls.g("gem.mod", MODELS[0]); $("modo").value = ls.g("gem.modo2", "alto");
+// NAYA SYNAPSE: produção é o padrão (o PC só emite token real com a chave paga; a página bloqueia se o token vier de outro perfil)
+// Produção é o padrão e não mostra perfil. O ambiente fictício só abre de propósito, pelo endereço com #ficticio.
+const MODO_FICTICIO = /(^#|[#&])ficticio\b/.test(location.hash);
+$("perfil").value = MODO_FICTICIO ? "ficticio" : "real";
+$("perfilBox").hidden = !MODO_FICTICIO; $("tag").hidden = !MODO_FICTICIO;
+const syncPerfil = () => { const p = $("perfil").value; ls.s("syn.perfil", p); $("tag").textContent = PERFIS[p].tag; $("aviso").textContent = p === "real" ? "Segundo Cérebro real e agenda, pela chave paga do Google (dados não usados para treino). Limite de 20 conversas por dia. Agenda só grava após o seu sim." : "Perfil fictício: o plano gratuito do Google pode usar o áudio para melhorar produtos. Não fale nada real."; };
+$("perfil").onchange = syncPerfil; syncPerfil();
+$("panelBtn").onclick = () => $("panel").classList.add("open"); $("closeBtn").onclick = () => $("panel").classList.remove("open");
+const logs = []; function log(...a) { logs.unshift(new Date().toLocaleTimeString("pt-BR") + " " + a.join(" ")); logs.length = Math.min(logs.length, 40); $("log").textContent = logs.join("\n"); }
+let hist = [];
+function histAdd(role, text, append) { const last = hist[hist.length - 1]; if (append && last && last.role === role) last.text += text; else hist.push({ role, text }); if (hist.length > 30) hist.shift(); const h = $("hist"); h.textContent = ""; hist.forEach((l) => { const d = document.createElement("div"); d.className = l.role; d.textContent = l.text; h.appendChild(d); }); h.scrollTop = h.scrollHeight; renderCaption(); }
+function renderCaption() {
+  const c = $("caption"); c.textContent = "";
+  let u = null, n = null; for (let i = hist.length - 1; i >= 0 && (!u || !n); i--) { if (!n && hist[i].role === "n") n = hist[i]; else if (!u && hist[i].role === "u" && !n) u = hist[i]; }
+  if (u && !n) { const s = document.createElement("span"); s.className = "u"; s.textContent = u.text.slice(-140); c.appendChild(s); }
+  if (n) c.append(n.text.length > 220 ? "…" + n.text.slice(-220) : n.text);
+}
+const ESTADOS = { idle: "Em repouso", connecting: "Conectando", listening: "Ouvindo", thinking: "Pensando", speaking: "Falando" };
+if (token) { pcStatus(); setInterval(() => { if (!document.hidden && !S) pcStatus(); }, 20000); } else { $("nopair").classList.remove("hide"); $("go").disabled = true; }
+
+/* ================= áudio ================= */
+const WORKLET = "class P extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.buf=[];this.pos=0;}process(i){const c=i[0]&&i[0][0];if(!c)return true;let s=0;for(let k=0;k<c.length;k++)s+=c[k]*c[k];const lv=Math.sqrt(s/c.length);for(;this.pos<c.length;this.pos+=this.r){const a=c[Math.floor(this.pos)],b=c[Math.min(c.length-1,Math.floor(this.pos)+1)],f=this.pos-Math.floor(this.pos);this.buf.push(a+(b-a)*f);}this.pos-=c.length;if(this.buf.length>=640){const o=new Int16Array(640);for(let k=0;k<640;k++){const v=Math.max(-1,Math.min(1,this.buf[k]));o[k]=v<0?v*32768:v*32767;}this.buf=this.buf.slice(640);this.port.postMessage({pcm:o.buffer,lv:lv},[o.buffer]);}return true;}}registerProcessor('p',P);";
+const b64 = (buf) => { const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = (s) => { const bin = atob(s), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; };
+
+/* ================= sessão Gemini Live ================= */
+let S = null;
+const M = {};
+const resetM = () => Object.assign(M, { turns: 0, latSum: 0, lat: [], interrupts: 0, reconnects: 0, eco: 0, toolMs: [], inSec: 0, outSec: 0 });
+resetM();
+function metrics() {
+  if (!S) return;
+  const el = (Date.now() - S.t0) / 1000, fs = (x) => (x / 1000).toFixed(1).replace(".", ",") + " s";
+  const lat = M.lat.length ? fs(M.latSum / M.lat.length) + " (último " + fs(M.lat[M.lat.length - 1]) + ")" : "—";
+  const pago = (M.inSec / 60) * 0.005 + (M.outSec / 60) * 0.018;
+  $("met").textContent = "Tempo " + Math.floor(el / 60) + ":" + String(Math.floor(el % 60)).padStart(2, "0") + " · " + S.model + " · " + S.voice + "\nFim da fala → voz: " + lat + " · turnos " + M.turns + "\nInterrupções " + M.interrupts + " · reconexões " + M.reconnects + " · autoeco suspeito " + M.eco + "\nFerramentas: " + (M.toolMs.length ? fs(M.toolMs.reduce((a, b) => a + b, 0) / M.toolMs.length) + " em média (" + M.toolMs.length + ")" : "—") + "\nCusto: " + (S.perfil === "real" ? "" : "grátis aqui · ") + "equivalente pago ≈ US$ " + pago.toFixed(3).replace(".", ",");
+}
+setInterval(metrics, 1000);
+
+async function mintToken() {
+  const r = await runSkill("gemini_token", S.perfil === "real" ? { perfil: "real" } : {}, 25000);
+  const d = r.dados;
+  const msg = { perfil_real_bloqueado_sem_chave_paga: "Produção bloqueada: falta a chave paga do Google no PC.", limite_diario_de_sessoes: "Limite diário de conversas de produção atingido." };
+  if (!r.ok || !d || !d.ok || !d.token) throw new Error((d && msg[d.erro]) || "Token: " + ((d && (d.erro + " " + (d.detalhe || ""))) || r.erro || "o PC não respondeu"));
+  if (d.perfil !== S.perfil) throw new Error("Token de perfil diferente do pedido; conversa bloqueada."); // isolamento: dado real só com chave paga
+  S.tokPerfil = d.perfil;
+  return d.token;
+}
+
+async function start() {
+  $("err").textContent = "";
+  const perfil = $("perfil").value, model = $("mod").value, voice = $("voz").value, modo = $("modo").value;
+  ls.s("gem.voz", voice); ls.s("gem.mod", model); ls.s("gem.modo2", modo);
+  resetM(); hist = []; renderCaption();
+  S = { perfil, model, voice, modo, t0: Date.now(), ending: false, handle: null, lastVoiced: 0, lastActivity: Date.now(), turnLatDone: true, userTxt: "", modelTxt: "", prevModelTxt: "", fails: 0, toolBusy: 0, playHead: 0, srcs: [], connecting: true, ready: false };
+  setGo(true);
+  try {
+    S.ctx = new (window.AudioContext || window.webkitAudioContext)(); await S.ctx.resume();
+    S.out = S.ctx.createGain(); S.outAn = S.ctx.createAnalyser(); S.outAn.fftSize = 256; S.outAn.smoothingTimeConstant = 0.55; S.out.connect(S.outAn); S.outAn.connect(S.ctx.destination);
+    S.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } });
+    const url = URL.createObjectURL(new Blob([WORKLET], { type: "application/javascript" }));
+    await S.ctx.audioWorklet.addModule(url);
+    S.node = new AudioWorkletNode(S.ctx, "p"); S.src = S.ctx.createMediaStreamSource(S.stream); S.src.connect(S.node);
+    S.inAn = S.ctx.createAnalyser(); S.inAn.fftSize = 256; S.inAn.smoothingTimeConstant = 0.6; S.src.connect(S.inAn);
+    const mute = S.ctx.createGain(); mute.gain.value = 0; S.node.connect(mute); mute.connect(S.ctx.destination);
+    S.node.port.onmessage = onMic;
+    try { S.wake = await navigator.wakeLock.request("screen"); } catch {}
+    await connect();
+    S.timer = setInterval(tick, 500);
+  } catch (e) { log("erro ao iniciar:", e && e.message || e); $("err").textContent = String(e && e.message || e).slice(0, 160); end("erro"); }
+}
+
+async function connect() {
+  S.connecting = true;
+  const tok = await mintToken(); log("token ok (" + S.perfil + ")");
+  await new Promise((resolve, reject) => {
+    const ws = new WebSocket(WS_URL + encodeURIComponent(tok)); S.ws = ws; S.ready = false;
+    const to = setTimeout(() => { reject(new Error("tempo esgotado ao conectar")); try { ws.close(); } catch {} }, 15000);
+    ws.onopen = () => {
+      const setup = { model: "models/" + S.model, generationConfig: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: S.voice } } } }, systemInstruction: { parts: [{ text: persona(S.perfil) }] }, tools: [{ functionDeclarations: PERFIS[S.perfil].tools }],
+        realtimeInputConfig: { automaticActivityDetection: Object.assign({ endOfSpeechSensitivity: "END_SENSITIVITY_HIGH", silenceDurationMs: 500 }, S.modo === "alto" ? { startOfSpeechSensitivity: "START_SENSITIVITY_LOW" } : {}) },
+        inputAudioTranscription: {}, outputAudioTranscription: {}, contextWindowCompression: { slidingWindow: {} }, sessionResumption: S.handle ? { handle: S.handle } : {} };
+      ws.send(JSON.stringify({ setup }));
+    };
+    ws.onmessage = async (ev) => {
+      let txt = ev.data; if (typeof txt !== "string") txt = await (txt.text ? txt.text() : new Response(txt).text());
+      let m; try { m = JSON.parse(txt); } catch { return; }
+      if (!S) return;
+      if (m.setupComplete && !S.ready) { S.ready = true; clearTimeout(to); resolve(); }
+      onServer(m);
+    };
+    ws.onerror = () => log("ws erro");
+    ws.onclose = (ev) => { if (!S) return; log("ws fechou", ev.code, (ev.reason || "").slice(0, 120)); if (!S.ready) { clearTimeout(to); reject(new Error("Conexão recusada pelo Google (" + ev.code + ") " + (ev.reason || "").slice(0, 120))); } else if (!S.ending && S.ws === ws) reconnect("fechou " + ev.code); };
+  });
+  S.connecting = false; S.lastActivity = Date.now();
+}
+
+async function reconnect(why) {
+  if (!S || S.ending || S.reconnecting) return;
+  S.reconnecting = true; S.fails++; M.reconnects++; log("reconectando:", why);
+  if (S.fails > 3) { S.reconnecting = false; $("err").textContent = "Não consegui reconectar."; return end("reconexao_falhou"); }
+  try { try { S.ws.onclose = null; S.ws.close(); } catch {} flush(); await connect(); S.fails = 0; } catch (e) { log("reconexão falhou:", e.message); S.reconnecting = false; return setTimeout(() => reconnect("nova tentativa"), 1500); }
+  S.reconnecting = false;
+}
+
+const falando = () => S && S.ctx && S.ctx.currentTime < S.playHead - 0.02;
+function onMic(e) {
+  if (!S || !S.ready || S.ending || S.reconnecting) return;
+  const { pcm, lv } = e.data, speaking = falando();
+  if (lv > 0.02 && !speaking) { S.lastVoiced = Date.now(); S.lastActivity = Date.now(); S.turnLatDone = false; }
+  if (S.ws.readyState !== 1) return;
+  const envia = S.modo === "alto" && speaking ? new ArrayBuffer(pcm.byteLength) : pcm; // sem fone: silêncio enquanto ela fala (anti-eco, como o Jarvis)
+  S.ws.send(JSON.stringify({ realtimeInput: { audio: { data: b64(envia), mimeType: "audio/pcm;rate=16000" } } }));
+  M.inSec += 0.04;
+}
+function play(buf) {
+  const i16 = new Int16Array(buf), f = new Float32Array(i16.length);
+  for (let i = 0; i < i16.length; i++) f[i] = i16[i] / 32768;
+  const ab = S.ctx.createBuffer(1, f.length, 24000); ab.copyToChannel(f, 0);
+  const src = S.ctx.createBufferSource(); src.buffer = ab; src.connect(S.out);
+  const at = Math.max(S.ctx.currentTime + 0.03, S.playHead || 0); src.start(at); S.playHead = at + ab.duration; M.outSec += ab.duration;
+  S.srcs.push(src); src.onended = () => { if (S) S.srcs = S.srcs.filter((x) => x !== src); };
+}
+function flush() { if (!S) return; S.srcs.forEach((s) => { try { s.stop(); } catch {} }); S.srcs = []; S.playHead = 0; }
+const words = (t) => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+
+function onServer(m) {
+  if (m.sessionResumptionUpdate && m.sessionResumptionUpdate.resumable && m.sessionResumptionUpdate.newHandle) S.handle = m.sessionResumptionUpdate.newHandle;
+  if (m.goAway) { log("goAway"); reconnect("goAway"); return; }
+  if (m.toolCall) { runTools(m.toolCall.functionCalls || []); return; }
+  const c = m.serverContent; if (!c) return;
+  if (c.interrupted) { M.interrupts++; flush(); S.modelTxt = ""; histAdd("t", "(interrompida)"); }
+  if (c.modelTurn && c.modelTurn.parts) for (const p of c.modelTurn.parts) if (p.inlineData && p.inlineData.data) {
+    if (!S.turnLatDone && S.lastVoiced) { const ms = Date.now() - S.lastVoiced; S.turnLatDone = true; M.lat.push(ms); M.latSum += ms; M.turns++; }
+    S.lastActivity = Date.now(); S.waitSince = 0; play(unb64(p.inlineData.data));
+  }
+  if (c.inputTranscription && c.inputTranscription.text) { S.userTxt += c.inputTranscription.text; histAdd("u", c.inputTranscription.text, true); S.lastActivity = Date.now(); S.waitSince = Date.now(); }
+  if (c.outputTranscription && c.outputTranscription.text) { S.modelTxt += c.outputTranscription.text; histAdd("n", c.outputTranscription.text, true); }
+  if (c.turnComplete) {
+    const u = words(S.userTxt), pm = new Set(words(S.prevModelTxt));
+    if (u.length >= 4 && pm.size && u.filter((w) => pm.has(w)).length / u.length >= 0.6) { M.eco++; log("autoeco suspeito:", S.userTxt.slice(0, 60)); }
+    S.prevModelTxt = S.modelTxt; S.userTxt = ""; S.modelTxt = "";
+  }
+}
+async function runTools(calls) {
+  S.toolBusy++; const out = [];
+  for (const fc of calls) {
+    const t0 = Date.now(); let resp;
+    if (fc.name === "hora_agora") { const a = agora(); resp = { agora: a.longo, iso: a.iso }; }
+    else {
+      if (/^(naya_)?briefing/i.test(fc.name)) fc.name = "naya_briefing"; // tolera variações de nome vindas do modelo
+      const skill = S.tokPerfil === S.perfil ? PERFIS[S.perfil].skills[fc.name] : null;
+      const args = {}; Object.keys(fc.args || {}).forEach((k) => { const v = fc.args[k]; if (v !== undefined && v !== null && v !== "") args[k] = v; });
+      if (!skill) resp = { erro: "ferramenta_indisponivel_neste_perfil" };
+      else { histAdd("t", fc.name.indexOf("registrar") >= 0 ? "Registrando…" : fc.name.indexOf("agenda") === 0 ? "Consultando a agenda…" : fc.name === "consultar_financeiro" ? "Consultando o financeiro…" : fc.name === "naya_briefing" ? "Preparando o briefing…" : fc.name === "visao_operacional" ? "Consultando tarefas e prazos…" : fc.name === "cofre_privado" ? "Abrindo o cofre…" : fc.name === "comprovantes" ? "Consultando comprovantes…" : fc.name === "status_agentes" ? "Verificando os agentes…" : "Consultando o Segundo Cérebro…");
+        try { const r = await runSkill(skill, args, 150000); resp = r.dados || (r.ok ? { resultado: r.fala || "sem dados" } : { erro: r.erro }); } catch (e) { resp = { erro: String(e.message || e) }; }
+        if (fc.name === "naya_briefing" && resp && resp.cartoes) renderBrief(resp);
+        else if (resp && resp.cartoes) { renderBrief({ saudacao: TITULOS[fc.name] || "NAYA", quando: resp.fonte || "", cartoes: resp.cartoes });
+          resp = paraModelo(fc.name, resp); } }
+    }
+    M.toolMs.push(Date.now() - t0); out.push({ id: fc.id, name: fc.name, response: { output: resp } });
+  }
+  if (!S) return; S.toolBusy--; S.lastActivity = Date.now();
+  if (S.ws && S.ws.readyState === 1) S.ws.send(JSON.stringify({ toolResponse: { functionResponses: out } }));
+}
+function tick() {
+  if (!S || S.ending) return;
+  const now = Date.now();
+  if (S.waitSince && !S.reconnecting && !S.toolBusy && now - S.waitSince > 12000) { S.waitSince = 0; reconnect("sem resposta em 12 s"); return; }
+  if (!S.toolBusy && !falando() && now - S.lastActivity > 75000) { histAdd("t", "Encerrada por inatividade."); end("inatividade"); return; }
+  if (now - S.t0 > 15 * 60 * 1000) { histAdd("t", "Limite de 15 min."); end("limite"); }
+}
+function end(why) {
+  if (!S) return; S.ending = true; log("fim:", why);
+  try { clearInterval(S.timer); } catch {} try { S.ws && S.ws.close(); } catch {} try { flush(); } catch {}
+  try { S.stream && S.stream.getTracks().forEach((t) => t.stop()); } catch {} try { S.node && S.node.disconnect(); } catch {} try { S.ctx && S.ctx.close(); } catch {} try { S.wake && S.wake.release(); } catch {}
+  metrics(); S = null; setGo(false); pcStatus();
+}
+function setGo(on) { $("go").classList.toggle("on", on); $("go").textContent = on ? "Encerrar" : "Falar"; $("hint").textContent = on ? "Fale normalmente · toque para encerrar" : "Toque para conversar · toque de novo para encerrar"; }
+$("go").onclick = () => { if (S) end("encerrada por você"); else start(); };
+
+/* ================= núcleo neural de partículas ================= */
+const cv = $("core"), g = cv.getContext("2d", { alpha: true });
+const MOBILE = matchMedia("(max-width: 959px)").matches || /iPhone|iPad|Android/.test(navigator.userAgent);
+const N = MOBILE ? 170 : 300, K = 3;
+let W = 0, H = 0, DPR = 1;
+function fit() { DPR = Math.min(window.devicePixelRatio || 1, MOBILE ? 2 : 1.5); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); g.setTransform(DPR, 0, 0, DPR, 0, 0); }
+addEventListener("resize", fit); fit();
+// pontos numa esfera (Fibonacci), cada um com fase e banda de frequência própria
+const P = []; const GA = Math.PI * (3 - Math.sqrt(5));
+for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, rr = Math.sqrt(1 - y * y), th = GA * i; P.push({ x: Math.cos(th) * rr, y, z: Math.sin(th) * rr, ph: Math.random() * 6.283, band: 2 + (i * 7) % 40, sx: 0, sy: 0, sz: 0, s: 1 }); }
+// ligações fixas: cada ponto aos K vizinhos mais próximos
+const L = []; { const seen = new Set(); for (let i = 0; i < N; i++) { const d = []; for (let j = 0; j < N; j++) if (j !== i) { const a = P[i], b = P[j]; d.push([(a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2, j]); } d.sort((a, b) => a[0] - b[0]); for (let k = 0; k < K; k++) { const j = d[k][1], key = i < j ? i + "-" + j : j + "-" + i; if (!seen.has(key)) { seen.add(key); L.push([i, j]); } } } }
+// sprite de brilho pré-desenhado (evita shadowBlur, que pesa no iPhone)
+const spr = document.createElement("canvas"); spr.width = spr.height = 64; { const s = spr.getContext("2d"), gr = s.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(220,250,255,1)"); gr.addColorStop(.18, "rgba(110,215,255,.9)"); gr.addColorStop(.45, "rgba(60,170,255,.25)"); gr.addColorStop(1, "rgba(40,120,255,0)"); s.fillStyle = gr; s.fillRect(0, 0, 64, 64); }
+const FREQ = new Uint8Array(128), TIME = new Uint8Array(256);
+function nivel(an) { if (!an) return 0; an.getByteTimeDomainData(TIME); let s = 0; for (let i = 0; i < TIME.length; i++) { const v = (TIME[i] - 128) / 128; s += v * v; } return Math.min(1, Math.sqrt(s / TIME.length) * 3.2); }
+let estado = "idle", rot = 0, tilt = 0.35, energia = 0, nivelS = 0, tPrev = performance.now(), mostrado = "";
+const ALVO = { idle: { spin: 0.10, e: 0.18 }, connecting: { spin: 0.55, e: 0.45 }, listening: { spin: 0.18, e: 0.55 }, thinking: { spin: 0.85, e: 0.65 }, speaking: { spin: 0.26, e: 0.95 } };
+function estadoAtual() { if (!S) return "idle"; if (S.connecting || S.reconnecting) return "connecting"; if (falando()) return "speaking"; if (S.toolBusy > 0 || S.waitSince) return "thinking"; return "listening"; }
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (document.hidden) return;
+  const dt = Math.min(0.05, (now - tPrev) / 1000); tPrev = now; const t = now / 1000;
+  estado = estadoAtual();
+  if (estado !== mostrado) { mostrado = estado; $("state").textContent = ESTADOS[estado]; $("state").style.color = estado === "speaking" ? "#bff3ff" : estado === "thinking" ? "#22e6d6" : estado === "idle" ? "#5d7393" : "#4cc2ff"; }
+  const alvo = ALVO[estado];
+  // nível de áudio REAL: voz dela na fala, microfone na escuta
+  let lv = 0, an = null;
+  if (S && estado === "speaking") { an = S.outAn; lv = nivel(an); } else if (S && estado === "listening") { an = S.inAn; lv = nivel(an) * 0.8; }
+  if (an) an.getByteFrequencyData(FREQ); else FREQ.fill(0);
+  nivelS += (lv - nivelS) * (lv > nivelS ? 0.45 : 0.12);
+  energia += (alvo.e - energia) * Math.min(1, dt * 3);
+  rot += dt * (alvo.spin + nivelS * 0.25);
+  const cx = W / 2, cy = MOBILE ? H * 0.40 : H * 0.46, R = Math.min(W, H) * (MOBILE ? 0.27 : 0.25);
+  const breath = estado === "idle" ? Math.sin(t * 1.1) * 0.025 : Math.sin(t * 1.6) * 0.015;
+  g.clearRect(0, 0, W, H);
+  // halo central sincronizado com o áudio
+  const hr = R * (0.55 + energia * 0.25 + nivelS * 0.55);
+  const halo = g.createRadialGradient(cx, cy, 0, cx, cy, hr * 1.9);
+  halo.addColorStop(0, "rgba(120,220,255," + (0.10 + energia * 0.12 + nivelS * 0.35).toFixed(3) + ")"); halo.addColorStop(0.5, "rgba(40,140,255," + (0.05 + nivelS * 0.10).toFixed(3) + ")"); halo.addColorStop(1, "rgba(20,60,160,0)");
+  g.fillStyle = halo; g.beginPath(); g.arc(cx, cy, hr * 1.9, 0, 6.283); g.fill();
+  const cr = Math.cos(rot), sr = Math.sin(rot), ct = Math.cos(tilt), st = Math.sin(tilt);
+  for (let i = 0; i < N; i++) {
+    const p = P[i];
+    const f = FREQ[p.band] / 255;
+    let k = 1 + breath + Math.sin(t * 2 + p.ph) * 0.02 * energia;
+    if (estado === "speaking") k += f * 0.34 + nivelS * 0.10;
+    else if (estado === "listening") k += f * 0.16;
+    else if (estado === "thinking") k += Math.sin(t * 5 + p.y * 6) * 0.06;
+    else if (estado === "connecting") k += Math.sin(t * 7 + p.ph) * 0.05;
+    const x = p.x * k, y = p.y * k, z = p.z * k;
+    const x1 = x * cr + z * sr, z1 = -x * sr + z * cr; const y1 = y * ct - z1 * st, z2 = y * st + z1 * ct;
+    const persp = 1 / (1.9 - z2 * 0.55);
+    p.sx = cx + x1 * R * persp * 1.4; p.sy = cy + y1 * R * persp * 1.4; p.sz = z2; p.s = persp;
+  }
+  // ligações (agrupadas por brilho para poucas chamadas de stroke)
+  g.globalCompositeOperation = "lighter"; g.lineWidth = MOBILE ? 0.7 : 0.6;
+  const buckets = [[], [], []];
+  for (const [a, b] of L) { const za = (P[a].sz + P[b].sz) / 2; buckets[za > 0.35 ? 2 : za > -0.3 ? 1 : 0].push(a, b); }
+  const baseA = 0.05 + energia * 0.10 + nivelS * 0.22;
+  for (let q = 0; q < 3; q++) { const arr = buckets[q]; if (!arr.length) continue; g.strokeStyle = "rgba(90,200,255," + (baseA * (0.35 + q * 0.4)).toFixed(3) + ")"; g.beginPath(); for (let i = 0; i < arr.length; i += 2) { const A = P[arr[i]], B = P[arr[i + 1]]; g.moveTo(A.sx, A.sy); g.lineTo(B.sx, B.sy); } g.stroke(); }
+  // partículas
+  for (let i = 0; i < N; i++) {
+    const p = P[i]; const front = (p.sz + 1) / 2;
+    let sz = (MOBILE ? 7 : 6) * p.s * (0.45 + front * 0.9) * (0.8 + energia * 0.35);
+    if (estado === "speaking") sz *= 1 + (FREQ[p.band] / 255) * 0.9;
+    g.globalAlpha = Math.min(1, 0.12 + front * 0.55 + energia * 0.25);
+    g.drawImage(spr, p.sx - sz, p.sy - sz, sz * 2, sz * 2);
+  }
+  g.globalAlpha = 1;
+  // anel de processamento (pensando / conectando)
+  if (estado === "thinking" || estado === "connecting") {
+    const rr = R * 1.32, a0 = t * (estado === "thinking" ? 2.4 : 4);
+    g.lineWidth = 1.6; g.strokeStyle = "rgba(34,230,214,.55)"; g.beginPath(); g.arc(cx, cy, rr, a0, a0 + 1.4); g.stroke();
+    g.strokeStyle = "rgba(76,194,255,.35)"; g.beginPath(); g.arc(cx, cy, rr * 1.06, -a0 * 0.7, -a0 * 0.7 + 0.9); g.stroke();
+  }
+  // ondas de escuta saindo do núcleo, puxadas pela voz do usuário
+  if (estado === "listening" && nivelS > 0.04) {
+    for (let w = 0; w < 2; w++) { const ph = ((t * 0.9 + w * 0.5) % 1); g.strokeStyle = "rgba(76,194,255," + ((1 - ph) * nivelS * 0.7).toFixed(3) + ")"; g.lineWidth = 1.2; g.beginPath(); g.arc(cx, cy, R * (1.05 + ph * 0.6), 0, 6.283); g.stroke(); }
+  }
+  g.globalCompositeOperation = "source-over";
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

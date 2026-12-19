@@ -1,9 +1,9 @@
 {
-  "id": "./synapse-beta.html",
+  "id": "./synapse.html",
   "name": "NAYA SYNAPSE",
   "short_name": "NAYA",
   "lang": "pt-BR",
-  "start_url": "./synapse-beta.html",
+  "start_url": "./synapse.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
