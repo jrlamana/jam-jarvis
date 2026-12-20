@@ -214,7 +214,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 const INST = (() => { let v = ls.g("naya.instalacao", ""); if (!/^[0-9a-f-]{36}$/.test(v)) { v = crypto.randomUUID ? crypto.randomUUID() : ""; if (v) ls.s("naya.instalacao", v); } return v; })();
 const PK_K = "naya.passkey.ativa";
 // Atualização transparente: ao voltar ao app (e a cada 30 min), confere a versão publicada e recarrega sozinho — nunca no meio de uma conversa.
-const VERSAO = "f05bcef4d6a3";
+const VERSAO = "c3dc44dcd4f5";
 async function checarVersao() {
   if (document.hidden || (typeof S !== "undefined" && S)) return;
   try { const v = await (await fetch("synapse-versao.json?t=" + Date.now(), { cache: "no-store" })).json();
@@ -536,6 +536,11 @@ $("wa_ct_ver").onclick = async () => { try { const r = await runSkill(SKX("whats
 $("wa_atalho").checked = ls.g("wa.atalho", "0") === "1"; $("wa_atalho").onchange = () => ls.s("wa.atalho", $("wa_atalho").checked ? "1" : "0");
 let abrirUrl = (u) => { window.location.href = u; }; // trocável nos testes
 function waAtalho(e) {
+  // trava deste aparelho: o mesmo pedido nunca abre o Atalho duas vezes (o servidor pode repetir uma resposta antiga de "confirmar")
+  let ab = {}; try { ab = JSON.parse(localStorage.getItem("wa.atalho.abertos") || "{}"); } catch {}
+  for (const k of Object.keys(ab)) if (Date.now() - ab[k] > 7 * 864e5) delete ab[k];
+  if (ab[e.pedido]) { toast("O Atalho dessa mensagem já foi aberto. Confira no WhatsApp."); return null; }
+  ab[e.pedido] = Date.now(); ls.s("wa.atalho.abertos", JSON.stringify(ab));
   const tel = ((e.link || "").match(/wa\.me\/(\d+)/) || [])[1] || "";
   const volta = (k) => location.origin + location.pathname + "#" + k + "=" + e.pedido;
   const dados = JSON.stringify({ nome: e.agenda || e.para || "", telefone: tel, texto: e.texto || "" });
