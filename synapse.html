@@ -214,7 +214,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 const INST = (() => { let v = ls.g("naya.instalacao", ""); if (!/^[0-9a-f-]{36}$/.test(v)) { v = crypto.randomUUID ? crypto.randomUUID() : ""; if (v) ls.s("naya.instalacao", v); } return v; })();
 const PK_K = "naya.passkey.ativa";
 // Atualização transparente: ao voltar ao app (e a cada 30 min), confere a versão publicada e recarrega sozinho — nunca no meio de uma conversa.
-const VERSAO = "c3dc44dcd4f5";
+const VERSAO = "24d8d6debec4";
 async function checarVersao() {
   if (document.hidden || (typeof S !== "undefined" && S)) return;
   try { const v = await (await fetch("synapse-versao.json?t=" + Date.now(), { cache: "no-store" })).json();
@@ -311,7 +311,7 @@ function renderBrief(d) {
     }
     if ((c.botoes || []).length) { const ab = el("div", "acts wa"); for (const b of c.botoes) { const x = el("button", "", b.r); x.onclick = b.f; ab.appendChild(x); } card.appendChild(ab); }
     if (c.wa_envio) { const ae = el("div", "acts wa"); const e = c.wa_envio;
-      if (e.pedido && !e.arquivo && ls.g("wa.atalho", "0") === "1") { const ba = el("button", "", "Enviar pelo Atalho"); ba.onclick = () => waAtalho(e); ae.appendChild(ba); }
+      if (e.pedido && !e.arquivo && ls.g("wa.atalho", "1") === "1") { const ba = el("button", "", "Enviar pelo Atalho"); ba.onclick = () => waAtalho(e); ae.appendChild(ba); }
       if (e.link && !e.arquivo) { const b = el("button", "", "Abrir no WhatsApp"); b.onclick = () => { window.location.href = e.link; }; ae.appendChild(b); }
       const bs = el("button", "", e.arquivo ? "Compartilhar com o arquivo" : "Compartilhar"); bs.onclick = () => waCompartilhar(e, bs); ae.appendChild(bs); card.appendChild(ae); }
     if (c.wa_item && (c.wa_item.acoes || []).length) { const aw = el("div", "acts wa"); for (const b of c.wa_item.acoes) { const x = el("button", "", b.r); x.onclick = () => waAcao(c.wa_item.ref, b); aw.appendChild(x); } card.appendChild(aw); }
@@ -533,7 +533,7 @@ $("wa_ct_ver").onclick = async () => { try { const r = await runSkill(SKX("whats
 // Envio pelo Atalho "NAYA WhatsApp" (Missão 018, experimental, sem tocar na conta do WhatsApp): a NAYA abre o Atalho com
 // {nome, telefone, texto}; o Atalho (montado pelo JR) envia pelo WhatsApp Business e volta para cá com #wa_ok / #wa_cancel / #wa_erro.
 // "ok" quer dizer que o Atalho terminou sem erro: não é confirmação de entrega.
-$("wa_atalho").checked = ls.g("wa.atalho", "0") === "1"; $("wa_atalho").onchange = () => ls.s("wa.atalho", $("wa_atalho").checked ? "1" : "0");
+$("wa_atalho").checked = ls.g("wa.atalho", "1") === "1"; $("wa_atalho").onchange = () => ls.s("wa.atalho", $("wa_atalho").checked ? "1" : "0");
 let abrirUrl = (u) => { window.location.href = u; }; // trocável nos testes
 function waAtalho(e) {
   // trava deste aparelho: o mesmo pedido nunca abre o Atalho duas vezes (o servidor pode repetir uma resposta antiga de "confirmar")
@@ -958,7 +958,7 @@ async function runTools(calls) {
       const skill = S.tokPerfil === S.perfil ? PERFIS[S.perfil].skills[fc.name] : null;
       const args = {}; Object.keys(fc.args || {}).forEach((k) => { const v = fc.args[k]; if (v !== undefined && v !== null && v !== "") args[k] = v; });
       if (fc.name === "delegar_tarefa" && args.acao === "acompanhar") args.momento = Date.now(); // leitura: nunca reaproveitar a resposta anterior
-      if (fc.name === "whatsapp_enviar") { delete args.telefone; delete args.via; if ((args.acao === "confirmar" || args.acao === "preparar") && ls.g("wa.atalho", "0") === "1") args.via = "atalho"; if (args.acao === "marcar_enviado") args.via = "jr"; else delete args.resultado; if (args.acao === "status") args.momento = Date.now(); } // envio pelo Atalho do iPhone (decisão da página, não do modelo); telefone nunca vem da voz
+      if (fc.name === "whatsapp_enviar") { delete args.telefone; delete args.via; if ((args.acao === "confirmar" || args.acao === "preparar") && ls.g("wa.atalho", "1") === "1") args.via = "atalho"; if (args.acao === "marcar_enviado") args.via = "jr"; else delete args.resultado; if (args.acao === "status") args.momento = Date.now(); } // envio pelo Atalho do iPhone (decisão da página, não do modelo); telefone nunca vem da voz
       if (!skill) resp = { erro: "ferramenta_indisponivel_neste_perfil" };
       else { histAdd("t", fc.name.indexOf("registrar") >= 0 ? "Registrando…" : fc.name.indexOf("agenda") === 0 ? "Consultando a agenda…" : fc.name === "consultar_financeiro" ? "Consultando o financeiro…" : fc.name === "whatsapp_caixa" ? "Olhando a caixa do WhatsApp…" : fc.name === "whatsapp_enviar" ? "Preparando a mensagem…" : fc.name === "naya_briefing" ? "Preparando o briefing…" : fc.name === "visao_operacional" ? "Consultando tarefas e prazos…" : fc.name === "cofre_privado" ? "Abrindo o cofre…" : fc.name === "comprovantes" ? "Consultando comprovantes…" : fc.name === "status_agentes" ? "Verificando os agentes…" : "Consultando o Segundo Cérebro…");
         try { const r = await runSkill(skill, args, 150000); resp = r.dados || (r.ok ? { resultado: r.fala || "sem dados" } : { erro: r.erro }); } catch (e) { resp = { erro: String(e.message || e) }; }
