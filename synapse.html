@@ -218,7 +218,7 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 const INST = (() => { let v = ls.g("naya.instalacao", ""); if (!/^[0-9a-f-]{36}$/.test(v)) { v = crypto.randomUUID ? crypto.randomUUID() : ""; if (v) ls.s("naya.instalacao", v); } return v; })();
 const PK_K = "naya.passkey.ativa";
 // Atualização transparente: ao voltar ao app (e a cada 30 min), confere a versão publicada e recarrega sozinho — nunca no meio de uma conversa.
-const VERSAO = "8bdefec728e7";
+const VERSAO = "46b56ce565df";
 async function checarVersao() {
   if (document.hidden || (typeof S !== "undefined" && S)) return;
   try { const v = await (await fetch("synapse-versao.json?t=" + Date.now(), { cache: "no-store" })).json();
@@ -290,7 +290,7 @@ function persona(p, ctx) {
     "Comprovantes: para comprovantes de pagamento ou recebimento, use comprovantes. Agentes: para saber se agentes, workers ou motores estão funcionando, use status_agentes. " +
     "Memória e continuidade: você TEM memória. O bloco CONTINUIDADE (no fim destas instruções) diz o que já foi dito e entregue hoje. NUNCA repita saudação, apresentação, pergunta ou oferta de relatório que já foram feitas; se o JR só disser oi ou bom dia de novo, responda em poucas palavras ('Oi, JR, pode falar.') e retome o assunto que ficou pendente. Siga as preferências do JR como regras de estilo, sem mencioná-las. Se o JR pedir para lembrar de algo (jeito de falar, compromisso, decisão), use a ferramenta memoria e confirme em poucas palavras e PARE: não pergunte 'como posso ajudar' nem ofereça mais nada. Não leia códigos, ids nem ressalvas desnecessárias. Aprendizado: se perceber um padrão claro e repetido no jeito do JR (ex.: sempre pede só a agenda, prefere a lista sem valores), guarde com memoria tipo inferencia, SEM anunciar. Se o CONTINUIDADE trouxer uma percepção a confirmar, pergunte UMA vez, no fim de uma resposta tranquila ('Percebi que você costuma ...; quer que eu faça sempre assim?'): sim → memoria confirmar com o id; não → memoria esquecer com o id. Nunca trate uma percepção como preferência antes do sim. " +
     "Enviar com confirmação: nunca diga que enviou sem enviado=true; abrir o atalho não é enviar. Delegar: para passar uma tarefa ao Claude Code ou ao Codex, use delegar_tarefa com a mesma regra de prévia e 'sim'. " +
-    "Instagram: para achar, conferir, publicar, programar ou acompanhar peças do Instagram, use publicar_instagram. Nunca escolha entre peças parecidas nem invente horário: pergunte. Só diga que preparou depois de chamar preparar e receber a operação; buscar não prepara nada. Mostre a prévia (preparar), diga conta, horário e o que precisa de atenção, e pergunte se pode. Pedir para publicar não é autorizar; autorização é o sim depois da prévia. Se ele pedir mudança na peça, diga que a legenda e os arquivos se alteram no Inbox. Nunca repita um envio com resultado incerto. Se ele perguntar se saiu ou se está programado, chame status ou agendamentos de novo; não responda de memória. " +
+    "Instagram: para achar, conferir, publicar, programar ou acompanhar peças do Instagram, use publicar_instagram. Nunca escolha entre peças parecidas nem invente horário: pergunte. Só diga que preparou depois de chamar preparar e receber a operação; buscar não prepara nada. Mostre a prévia (preparar), diga conta, horário e o que precisa de atenção, e pergunte se pode. Pedir para publicar não é autorizar; autorização é o sim depois da prévia: quando ele autorizar, chame confirmar na hora, sem preparar de novo. Se confirmar voltar com nao_feito, diga a fala recebida e siga o que ela pede; nunca repita a pergunta por conta própria nem diga que publicou ou programou. Se ele pedir mudança na peça, diga que a legenda e os arquivos se alteram no Inbox. Nunca repita um envio com resultado incerto. Se ele perguntar se saiu ou se está programado, chame status ou agendamentos de novo; não responda de memória. " +
     "Quando uma ferramenta mostrar cartões na tela, fale só o essencial em uma ou duas frases. Não justifique o que vai fazer nem descreva a ferramenta: faça e diga o resultado. Evite ressalvas como 'segundo os dados' ou 'de acordo com o sistema'. Não diga 'os detalhes estão na tela' nem variações; se precisar, diga isso no máximo uma vez na conversa. " + PERFIS[p].base + (ctx ? "\n\nCONTINUIDADE\n" + ctx : "");
 }
 
@@ -434,13 +434,24 @@ function miniaturas(im) { // as imagens vêm num pacote só, pelo canal cifrado;
   return box;
 }
 // Autorização: a página (não o modelo) guarda o que o JR disse DEPOIS de ouvir a prévia. Sem essa fala, o PC recusa.
-let PUB = null; // { op, ouvindo, nova, fala }
-const pubPrevia = (r) => { const c = (r.cartoes || []).find((x) => x.pub_confirma); PUB = c ? { op: c.pub_confirma.operacao, ouvindo: false, nova: true, fala: "" } : null; };
-function pubFala(t, inteira) { if (!PUB || (!PUB.ouvindo && !inteira)) return; if (PUB.nova || inteira) { PUB.fala = ""; PUB.nova = false; } PUB.fala += t; }
-async function pubFrase(op) { // a transcrição pode chegar logo depois do pedido do modelo
-  if (!PUB || PUB.op !== op) return "";
-  for (let i = 0, antes = null; i < 12; i++) { if (!PUB || PUB.op !== op) return ""; if (!PUB.nova && PUB.fala.trim() && PUB.fala === antes) break; antes = PUB.nova ? null : PUB.fala; await sleep(200); }
-  return PUB.nova ? "" : PUB.fala.trim().slice(-300); // fala de um turno anterior já foi respondida: não autoriza nada
+let PUB = null; // a prévia na tela: { op, ouvindo }
+let PUBF = []; // últimas falas do JR: { t, h, op, pergunta, fim, resp, usada }
+let pubDela = ""; // última fala da NAYA: diz a que pergunta o "sim" respondeu
+function pubPrevia(r) { const c = (r.cartoes || []).find((x) => x.pub_confirma), op = c ? c.pub_confirma.operacao : null;
+  if (!op && !(r.cartoes || []).length) return; // recusa sem cartão: a prévia da tela continua valendo
+  if (PUB && op === PUB.op) return; // mesma operação preparada de novo: o que o JR já respondeu não se perde
+  PUB = op ? { op, ouvindo: false } : null; }
+// Cada fala do JR é guardada inteira e presa à operação que estava na tela. O fim do turno só fecha a fala: nunca a apaga,
+// porque o Google manda a transcrição, o pedido do modelo e o fim do turno no mesmo instante.
+function pubFala(t, inteira) { const n = Date.now(), u = PUBF[PUBF.length - 1];
+  if (u && !inteira && !u.usada && !u.resp && (!u.fim || n - u.h < 1200)) { u.t += t; u.h = n; return; }
+  PUBF.push({ t, h: n, op: PUB && (PUB.ouvindo || inteira) ? PUB.op : null, pergunta: inteira ? "" : pubDela, fim: !!inteira, resp: false, usada: false }); if (PUBF.length > 6) PUBF.shift(); }
+function pubNaya(t, comeco) { pubDela = comeco ? t : pubDela + t; const u = PUBF[PUBF.length - 1]; if (u) u.resp = true; if (PUB) PUB.ouvindo = true; }
+function pubTurno() { const u = PUBF[PUBF.length - 1]; if (u) u.fim = true; }
+async function pubFrase(op) { // a última fala dele depois da prévia decide, uma vez só; a transcrição pode chegar logo depois do pedido do modelo
+  const da = () => { const u = PUBF[PUBF.length - 1]; return PUB && PUB.op === op && u && u.op === op && !u.usada && u.t.trim() ? u : null; };
+  for (let i = 0, antes = null; i < 12; i++) { const u = da(); if (u && u.t === antes && (!u.resp || i > 5)) break; antes = u ? u.t : null; await sleep(200); }
+  const u = da(); if (!u) return null; u.usada = true; return { frase: u.t.trim().slice(-300), pergunta: u.pergunta.trim().slice(-240) };
 }
 // O horário também é do JR: se ele não disse hora (ou "agora"), a página nem prepara; o modelo tem de perguntar.
 const PUB_NUM = "(?:uma|duas|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte)";
@@ -463,7 +474,7 @@ function botoesPublicar(p) { const ac = el("div", "acts wa"), sim = el("button",
     try { const r = await runSkill(skill, args, 150000), d = r.dados; if (!d) throw new Error(r.erro || "sem resposta");
       renderBrief({ saudacao: "Instagram", quando: d.fonte || "", cartoes: (d.cartoes || []).length ? d.cartoes : [{ titulo: d.fala, linhas: [], vazio: " " }] }); pubAviso(d.fala); if (d.modelo && d.modelo.acompanhar) pubAcompanhar(skill, p.operacao); }
     catch { if (args.acao === "confirmar") { toast("Sem resposta do PC. Conferindo o que aconteceu…"); pubAcompanhar(skill, p.operacao); } else toast("Sem resposta do PC."); } };
-  sim.onclick = () => ir({ acao: "confirmar", operacao: p.operacao, via: "toque" }); nao.onclick = () => ir({ acao: "cancelar", operacao: p.operacao, momento: Date.now() });
+  sim.onclick = () => ir({ acao: "confirmar", operacao: p.operacao, via: "toque", momento: Date.now() }); nao.onclick = () => ir({ acao: "cancelar", operacao: p.operacao, momento: Date.now() });
   ac.append(sim, nao); return ac; }
 async function arquivo(origem, id, nome) {
   if (!CANAL_ARQUIVOS) return toast("Arquivo no PC");
@@ -994,10 +1005,10 @@ function onServer(m) {
     S.lastActivity = Date.now(); S.waitSince = 0; play(unb64(p.inlineData.data));
   }
   if (c.inputTranscription && c.inputTranscription.text) { S.userTxt += c.inputTranscription.text; pubFala(c.inputTranscription.text); histAdd("u", c.inputTranscription.text, true); S.lastActivity = Date.now(); S.waitSince = Date.now(); }
-  if (c.outputTranscription && c.outputTranscription.text) { S.modelTxt += c.outputTranscription.text; if (PUB) PUB.ouvindo = true; histAdd("n", c.outputTranscription.text, true); }
+  if (c.outputTranscription && c.outputTranscription.text) { pubNaya(c.outputTranscription.text, !S.modelTxt); S.modelTxt += c.outputTranscription.text; histAdd("n", c.outputTranscription.text, true); }
   if (c.turnComplete) {
     if (S.userTxt.trim()) (S.falas = S.falas || []).push(S.userTxt);
-    if (PUB) PUB.nova = true; // a próxima fala do JR vale sozinha: um "espera" antigo não se mistura com o "sim" de agora
+    pubTurno(); // a próxima fala do JR é outra: um "espera" antigo não se mistura com o "sim" de agora
     const u = words(S.userTxt), pm = new Set(words(S.prevModelTxt));
     if (u.length >= 4 && pm.size && u.filter((w) => pm.has(w)).length / u.length >= 0.6) { M.eco++; log("autoeco suspeito:", S.userTxt.slice(0, 60)); }
     if (S.userTxt.trim()) memTurno("u", S.userTxt); if (S.modelTxt.trim()) memTurno("n", S.modelTxt);
@@ -1018,10 +1029,12 @@ async function runTools(calls) {
       if (fc.name === "whatsapp_enviar") { delete args.telefone; delete args.via; if ((args.acao === "confirmar" || args.acao === "preparar") && ls.g("wa.atalho", "1") === "1") args.via = "atalho"; if (args.acao === "marcar_enviado") args.via = "jr"; else delete args.resultado; if (args.acao === "status") args.momento = Date.now(); } // envio pelo Atalho do iPhone (decisão da página, não do modelo); telefone nunca vem da voz
       if (fc.name === "publicar_instagram") { delete args.via; delete args.frase; // quem autoriza é o JR: a fala vem da transcrição, nunca do modelo
         if (args.acao === "preparar" && args.quando) { if (!S.userTxt.trim()) await sleep(700); if (S && !pubHora(args.quando, (S.falas || []).concat(S.userTxt))) delete args.quando; } // horário que o JR não disse: o PC devolve "para quando é?"
-        if (args.acao === "confirmar") { if (!/^PUB-[0-9a-f]{10}$/.test(args.operacao || "")) args.operacao = PUB ? PUB.op : "PUB-0000000000"; args.via = "voz"; const f = await pubFrase(args.operacao); if (f) args.frase = f; } else args.momento = Date.now(); }
+        if (args.acao === "confirmar") { if (PUB) args.operacao = PUB.op; else if (!/^PUB-[0-9a-f]{10}$/.test(args.operacao || "")) args.operacao = "PUB-0000000000"; args.via = "voz"; const f = await pubFrase(args.operacao); if (f) { args.frase = f.frase; if (f.pergunta) args.pergunta = f.pergunta; } }
+        args.momento = Date.now(); } // cada tentativa chega ao PC (a fila reaproveita pedidos idênticos por 10 min); quem impede repetir a publicação é a operação, no PC
       if (!skill) resp = { erro: "ferramenta_indisponivel_neste_perfil" };
       else { histAdd("t", fc.name.indexOf("registrar") >= 0 ? "Registrando…" : fc.name.indexOf("agenda") === 0 ? "Consultando a agenda…" : fc.name === "consultar_financeiro" ? "Consultando o financeiro…" : fc.name === "whatsapp_caixa" ? "Olhando a caixa do WhatsApp…" : fc.name === "publicar_instagram" ? ({ confirmar: "Enviando ao Inbox…", preparar: "Conferindo e preparando a prévia…", detalhes: "Conferindo a peça…" }[args.acao] || "Consultando o Inbox…") : fc.name === "whatsapp_enviar" ? "Preparando a mensagem…" : fc.name === "naya_briefing" ? "Preparando o briefing…" : fc.name === "visao_operacional" ? "Consultando tarefas e prazos…" : fc.name === "cofre_privado" ? "Abrindo o cofre…" : fc.name === "comprovantes" ? "Consultando comprovantes…" : fc.name === "status_agentes" ? "Verificando os agentes…" : "Consultando o Segundo Cérebro…");
         try { const r = await runSkill(skill, args, 150000); resp = r.dados || (r.ok ? { resultado: r.fala || "sem dados" } : { erro: r.erro }); } catch (e) { resp = { erro: String(e.message || e) }; }
+        if (fc.name === "publicar_instagram" && args.acao === "confirmar" && resp && resp.erro) { pubAcompanhar(skill, args.operacao); resp = { nao_confirmado: true, fala: "O PC não respondeu a tempo. Ainda não sei se saiu: estou conferindo no Inbox e aviso. Não vou repetir o envio." }; }
         if (resp && !resp.erro && /^(naya_briefing|consultar_financeiro|visao_operacional|agenda_consultar)$/.test(fc.name)) memEntrega(fc.name + (args.rotina || args.espaco || args.recorte ? ":" + (args.rotina || args.espaco || args.recorte) : ""));
         if (fc.name === "naya_briefing" && resp && resp.cartoes) renderBrief(resp);
         else if (fc.name === "whatsapp_caixa" && resp && !resp.erro) { if (resp.cartoes && resp.cartoes.length) renderBrief({ saudacao: "WhatsApp", quando: resp.fonte || "", cartoes: resp.cartoes }); resp = paraModelo(fc.name, resp); }
